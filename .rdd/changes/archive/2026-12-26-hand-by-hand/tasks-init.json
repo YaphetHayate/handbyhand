@@ -1,0 +1,12 @@
+[
+  {"title":"桌面应用与本地工作台","requirement":"requirements/desktop.md","currentOwners":["CTO"],"designDocs":[{"path":"design/desktop-cto.md","status":"pending"},{"path":"design/desktop-ux.md","status":"pending"}],"remark":"复合需求：桌面应用架构与首页/课程库交互耦合，先由 CTO 设计后交 UX"},
+  {"title":"AI 服务管理","requirement":"requirements/models.md","currentOwners":["CTO"],"designDocs":[{"path":"design/models-cto.md","status":"pending"}],"remark":"涉及模型服务接入、凭证保护与本地配置架构"},
+  {"title":"课程包与课程管理","requirement":"requirements/packages.md","currentOwners":["CTO"],"designDocs":[{"path":"design/packages-cto.md","status":"pending"}],"remark":"涉及课程包格式、完整性校验与安全边界"},
+  {"title":"学习工作台","requirement":"requirements/study.md","currentOwners":["CTO"],"designDocs":[{"path":"design/study-cto.md","status":"pending"},{"path":"design/study-ux.md","status":"pending"}],"remark":"复合需求：学习状态与跨模块数据流耦合交互设计，先由 CTO 设计后交 UX"},
+  {"title":"实践环境管理","requirement":"requirements/practice.md","currentOwners":["CTO"],"designDocs":[{"path":"design/practice-cto.md","status":"pending"}],"remark":"涉及平台环境、自建环境、授权与本地系统边界"},
+  {"title":"任务检查与通关","requirement":"requirements/checks.md","currentOwners":["CTO"],"designDocs":[{"path":"design/checks-cto.md","status":"pending"}],"remark":"涉及检查器契约、课程规则与任务状态模型"},
+  {"title":"AI 教学导师","requirement":"requirements/tutor.md","currentOwners":["CTO"],"designDocs":[{"path":"design/tutor-cto.md","status":"pending"}],"remark":"涉及上下文组装、隐私边界与 AI 调用架构"},
+  {"title":"课程创作工作台","requirement":"requirements/author.md","currentOwners":["CTO"],"designDocs":[{"path":"design/author-cto.md","status":"pending"},{"path":"design/author-ux.md","status":"pending"}],"remark":"复合需求：课程编辑数据模型与创作交互耦合，先由 CTO 设计后交 UX"},
+  {"title":"AI 课程生成","requirement":"requirements/generate.md","currentOwners":["CTO"],"designDocs":[{"path":"design/generate-cto.md","status":"pending"}],"remark":"依赖模型服务及课程创作数据模型"},
+  {"title":"Agent 开发示范课程","requirement":"requirements/agent-course.md","currentOwners":["CTO"],"designDocs":[{"path":"design/agent-course-cto.md","status":"pending"}],"remark":"课程内容与平台验收链路协同，依赖学习、环境和检查能力"}
+]

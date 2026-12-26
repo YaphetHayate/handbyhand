@@ -1,0 +1,1056 @@
+{
+    "acceptance":  {
+                       "recorded_at":  null,
+                       "conclusion":  null,
+                       "accept_role":  "QA",
+                       "declaration":  null,
+                       "report":  "tests/integration-acceptance.md",
+                       "integrate_node":  null,
+                       "basis":  "criteria",
+                       "criteria_ref":  "requirements/overview.md#整体验收判据",
+                       "accept_node":  null,
+                       "status":  "planned",
+                       "integrate_role":  "DEV"
+                   },
+    "created_by":  "planner",
+    "stage_design_version":  1,
+    "review":  {
+                   "reviewed_at":  "2026-12-26T18:20:21+08:00",
+                   "applied_at":  "2026-12-26T10:23:56Z",
+                   "reviewer":  "auditor-delegated",
+                   "verdicts":  [
+                                    {
+                                        "task_id":  1,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:51 将 R01/R02/R17/R18/R26 映射到本任务，且整体验收判据 1、3 覆盖首页、持久化与无 AI 可用；requirements/desktop.md:7-11 给出可观察的到达、课程查找、重启恢复结果。独立性边界在 requirements/desktop.md:5 明确排除课程包与任务进度实现，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  2,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:52、整体验收判据 1、3、5 均承接模型配置与 AI 不可用降级；requirements/models.md:7-11 规定验证结果、错误分类、重启保持及非 AI 功能保留。依赖 #1 与 settings 入口一致，requirements/models.md:12 已标注；验收标准可测，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  3,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:53、整体验收判据 4 承接导入导出、权限隔离与完整性检查；requirements/packages.md:7-11 明确另一台电脑导入后的内容、授权拒绝、损坏包和缺失引用结果。依赖 #1 与课程库/桌面入口一致，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  4,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:54、整体验收判据 1-5 承接课程结构、任务推进、进度恢复与 AI 降级；requirements/study.md:7-11 规定选择切换、状态展示、重启恢复及末项完成行为。依赖 #3 提供课程包结构，标注于 requirements/study.md:12；检查联调边界在 requirements/study.md:10 明确，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  5,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:55、整体验收判据 1、2、4 承接平台/自建环境、授权、重置和成果保留；requirements/practice.md:7-11 给出条件检查、启动停止重置、拒绝授权和跨环境一致性结果。依赖 #3 用于读取课程环境要求，标注于 requirements/practice.md:12；四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  6,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:56、整体验收判据 1-5 承接检查、通关、反馈和自由学习；requirements/checks.md:7-13 规定通过/缺项、重检、检查类型、解锁、重启与异常状态。依赖 #4、#5 对应任务状态和环境结果，requirements/checks.md:14 已完整标注；验收标准包含实测状态转移，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  7,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:57、整体验收判据 5 承接导师结合检查反馈、分级提示和 AI 降级；requirements/tutor.md:7-12 规定上下文引用、提示级别、失败解释、数据授权和密钥隔离。依赖 #2、#6 与模型服务及检查结果一致，requirements/tutor.md:13 已标注；四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  8,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:58、整体验收判据 3、4、5 承接手动创作、规则、试学、完整性和导出；requirements/author.md:7-12 规定编辑字段、预览/试学状态隔离、错误列表、导出内容和失败保留。依赖 #3、#4、#6 对应包格式、学习呈现和检查规则，requirements/author.md:13 已完整标注；验收标准可测，四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  9,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:59、整体验收判据 3 承接目标输入、提纲确认、课程生成、编辑和完整性检查；requirements/generate.md:7-12 规定提纲可修改、确认门槛、草稿保留和缺陷清单。依赖 #2、#8 与模型服务和创作工作台一致，requirements/generate.md:13 已标注；四维审视无 gap。"
+                                    },
+                                    {
+                                        "task_id":  10,
+                                        "verdict":  "pass",
+                                        "reason":  "覆盖与根目标一致：overview.md:60、整体验收判据 1、2、5 承接示范课程从第 0 节到可运行 Agent 项目的闭环；requirements/agent-course.md:7-13 规定阶段链路、任务检查、双环境、失败修正和成果保留。依赖 #4、#5、#6 对应学习、环境和检查能力，requirements/agent-course.md:14 已完整标注；验收标准包含完整场景，四维审视无 gap。"
+                                    }
+                                ]
+               },
+    "design_maps":  {
+                        "design/desktop-cto.md":  {
+                                                      "doc":  "design/desktop-cto.md",
+                                                      "files":  [
+                                                                    {
+                                                                        "path":  "package.json",
+                                                                        "op":  "add",
+                                                                        "note":  "工作区根：pnpm 脚本（dev / build / typecheck / test→vitest / lint→eslint）、engines、packageManager"
+                                                                    },
+                                                                    {
+                                                                        "path":  "pnpm-workspace.yaml",
+                                                                        "op":  "add",
+                                                                        "note":  "声明 `apps/*`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "tsconfig.base.json",
+                                                                        "op":  "add",
+                                                                        "note":  "严格 TypeScript 基线：strict、noUncheckedIndexedAccess、moduleResolution bundler"
+                                                                    },
+                                                                    {
+                                                                        "path":  ".gitignore",
+                                                                        "op":  "add",
+                                                                        "note":  "node_modules、dist、release、.rdd/goal-trees 运行态文件"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/package.json",
+                                                                        "op":  "add",
+                                                                        "note":  "Electron 应用包：依赖清单（含 vitest / jsdom / Testing Library / eslint 系列）与 postinstall `electron-builder install-app-deps`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/electron.vite.config.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "main / preload / renderer 三段 Vite 配置，`@shared` 别名指向 `src/shared`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/tsconfig.json",
+                                                                        "op":  "add",
+                                                                        "note":  "根引用：references 到 node 与 web 两份子配置"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/tsconfig.node.json",
+                                                                        "op":  "add",
+                                                                        "note":  "main + preload：Node 类型，commonjs 输出"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/tsconfig.web.json",
+                                                                        "op":  "add",
+                                                                        "note":  "renderer：DOM 类型，ESNext 输出，`jsx: react-jsx`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/electron-builder.yml",
+                                                                        "op":  "add",
+                                                                        "note":  "Windows x64 NSIS：appId `com.handbyhand.desktop`、productName `手把手教学`、`asarUnpack: **/*.node`、非 oneClick"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/vitest.config.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "两个 project：`main`（node 环境，跑 src/main 与 src/shared）与 `renderer`（jsdom + Testing Library，跑 src/renderer）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/eslint.config.js",
+                                                                        "op":  "add",
+                                                                        "note":  "flat config：typescript-eslint + react-hooks + react-refresh，`src/shared` 禁止 import Node/DOM 专有模块"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/index.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "应用入口：单实例锁、`app.setName(\u0027HandByHand\u0027)`、`bootstrapApp()` 后**无论成败都** `registerIpcHandlers(ctx)` 并创建窗口（show:false → ready-to-show）、生产注入 CSP、before-quit `ctx.db?.close()`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/bootstrap.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`bootstrapApp(userData)`：**永不抛出**；解析 `dataDir = userData\\data`、创建子目录、打开数据库并迁移；失败时返回 `AppContext{db:null, bootstrapError}`，成功返回 `{db, bootstrapError:null}`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/database.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`openDatabase()`：WAL、foreign_keys、integrity_check；`migrate()`：按 `PRAGMA user_version` 顺序应用只追加的迁移数组"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/migrations/v1.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "迁移 v1：`library`、`recent_learning`、`settings` 三表（DDL 见技术方案）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/ipc.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "**唯一接触 `ipcMain` 的文件**：`registerIpcHandlers(ctx)` 在两种模式下注册全部频道——`app.*` 永远真实；`db` 存在时绑定各 Repository，`db` 为 null 时对 `library.* / recent.* / settings.*` 注册统一拒绝器（`STORAGE_ERROR`）；统一 `IpcResult` 包装"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/library.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`createLibraryRepository(db)`（list / get / register / remove）+ `libraryHandlers(repo)` 纯 handler 表；`importedAt` 由主进程生成"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/recent.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`createRecentRepository(db)`（get / record / clear）+ `recentHandlers(repo)`；record 前校验课程在库"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/settings.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`createSettingsRepository(db)`（按命名空间 get / set JSON）+ `settingsHandlers(repo)`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/app.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`appHandlers(ctx)`：`app.bootstrap`（db 为 null 时直接返回 error payload）、`app.getInfo`、`app.openDataDir`、`app.quit`——四者均不依赖 DB"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/shared/schemas.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "zod schema 与推导类型：`LibraryEntry`、`RecentLearning`、`AppInfo`、`BootstrapPayload`、各 IPC 入参；主进程校验与渲染层类型同源"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/shared/api.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`DesktopApi` 接口：`window.desktop` 的形状，按域分组 `app（含 quit）/ library / recent / settings`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/shared/channels.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "IPC 频道名常量（`APP_CHANNELS` / `DB_CHANNELS` 两组），禁止裸字符串"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/shared/errors.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`IpcErrorCode`（含兜底 `UNKNOWN_ERROR`）、`IpcError`、跨 IPC 传输用 `IpcResult\u003cT\u003e`、`toIpcError()` 归一规则"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/preload/index.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`contextBridge.exposeInMainWorld(\u0027desktop\u0027, api)`：逐方法 `invoke` 后解包 `IpcResult`，`ok:false` 时抛 `IpcError(code, message)` 实例（不依赖 Electron 的错误序列化）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/index.html",
+                                                                        "op":  "add",
+                                                                        "note":  "入口 HTML：根节点 `\u003cdiv id=\"root\"\u003e`，CSP 由主进程注入（dev 跳过）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/main.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "挂载 React 到根节点，引入 `global.css`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/env.d.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`interface Window { desktop: DesktopApi }` 声明"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/App.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "`createHashRouter()`、`BootstrapGate`（loading / error 分支）、路由表、未知路径重定向到 `/`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/routes.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "路由常量与构造器：`homePath / libraryPath / settingsPath / studyPath(courseId, taskId?) / authorNewPath / authorPath(draftId)`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/lib/desktop.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "`getDesktopApi()`：`window.desktop` 缺失时抛错，避免在浏览器里静默空转"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/lib/course-primary-action.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "纯函数 `resolveCoursePrimaryAction(courseId, recent, hasLearningRecord)` → `{kind:\u0027start\u0027|\u0027continue\u0027, label, path}`（D12 判定）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/hooks/useBootstrap.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "启动时调用 `app.bootstrap()`，暴露 `status / library / recent / appInfo / error / refresh()`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/hooks/useFeatureAvailability.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "功能可用性注册表：`features.ai` 默认 `false`，由 #2 后续置位；#1 只读"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/hooks/useLearningRecordLookup.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "返回 `hasLearningRecord(courseId)`：S1 实现为 `recent?.courseId === courseId`；#4 交付后替换为进度表查询（扩展点）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/shell/AppShell.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "导航母版（D11）：左侧固定导航 248px（\u003c900px 折叠顶部横行）+ 右侧单列 `\u003cOutlet/\u003e`；`navItems` = 首页 / 课程库 / 设置；侧栏底部「本地存储状态」读 `appInfo`；视觉 token 由 UX `final.html` 提供"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/HomePage.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "首页（h1「本地工作台」）：按 D12 判定表渲染课程概览 / `EmptyLibrary`、`RecentLearningCard` / `RecentAreaEmpty`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/LibraryPage.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "课程库：完整列表（课程项带 `primaryAction`）、名称即时过滤、空状态；「导入课程包」按钮打开 `ImportDialog`（不再用 URL 参数）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/SettingsPage.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "设置：S1 交付「本地数据」（`appInfo.dataDir` + 打开目录）与「关于」（版本）两段 + `sections` 预留槽"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/study/StudyPage.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "学习页占位（#4 接管）：校验 `courseId` 在库、显示课程标题与「学习工作台由 #4 交付」、返回首页；课程缺失显示未找到"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/author/AuthorPage.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "创作页占位（#8 接管）：`/author/new` 可辨识，返回首页"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/PagePlaceholder.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "通用占位：标题、说明、返回目标"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/EmptyLibrary.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "空状态三入口（文案按 UX §4）：导入课程包（`onImport`）/ 新建课程（→ `/author/new`）/ AI 生成（按 `features.ai` 禁用并说明原因）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/ImportDialog.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "导入弹窗壳（UX §3.2 状态机宿主）：S1 `status:\u0027unavailable\u0027` 显示「导入功能由 #3 交付」+ 关闭；`ImportBackend` 注入点留给 #3"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/RecentLearningCard.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "最近学习卡：仅 `recent !== null` 且课程在库时渲染；课程名由 library 关联；点击进 `studyPath(courseId, taskId?)`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/RecentAreaEmpty.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "D12 槽位：`recent === null` 时替代卡片；默认渲染 `null`（隐藏），UX 定稿择「空态」时填文案"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/CourseListItem.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "课程行：标题、摘要、章节数、主操作按钮（`primaryAction.label` / `.path`）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/OpenCourseTransition.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "打开过渡壳（UX `#opening`）：三步回调注入，S1 立即完成且无假进度文案；#4 接入真实加载"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/components/ErrorView.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "错误视图：`error.code` 白话说明 + `appInfo.dataDir` 路径 + 「打开目录」（`app.openDataDir`）/「退出」（`app.quit`）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/styles/global.css",
+                                                                        "op":  "add",
+                                                                        "note":  "最小 reset 与 UX token 变量（颜色 / 圆角 / 间距 / 字体）落为 CSS 变量"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/database.test.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "验证意图：迁移幂等、`user_version` 递增、损坏文件返回 `STORAGE_ERROR`"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/library.test.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "验证意图：register 成功 / 重复拒绝 / 空标题拒绝、remove 后 recent 级联清空"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/main/modules/recent.test.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "验证意图：record 覆盖为单指针、未知课程拒绝且旧记录不变、非法时间拒绝"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/lib/course-primary-action.test.ts",
+                                                                        "op":  "add",
+                                                                        "note":  "验证意图：D12 四行判定表逐行成立（start / continue / 陈旧 recent 视同 null）"
+                                                                    },
+                                                                    {
+                                                                        "path":  "apps/desktop/src/renderer/src/pages/HomePage.test.tsx",
+                                                                        "op":  "add",
+                                                                        "note":  "验证意图：空库 / 库非空无记录（无继续卡、全部「开始学习」）/ 有记录（卡片 + 继续）三态渲染"
+                                                                    }
+                                                                ],
+                                                      "counts":  {
+                                                                     "add":  56,
+                                                                     "modify":  0,
+                                                                     "delete":  0
+                                                                 },
+                                                      "parsed_counts":  {
+                                                                            "add":  56,
+                                                                            "modify":  0,
+                                                                            "delete":  0
+                                                                        },
+                                                      "warnings":  [
+
+                                                                   ],
+                                                      "invalid_lines":  [
+
+                                                                        ],
+                                                      "legacy":  false,
+                                                      "section_seen":  true,
+                                                      "fingerprint":  "58239:639338852682345944",
+                                                      "tasks":  [
+                                                                    1
+                                                                ],
+                                                      "citation_deviations":  [
+                                                                                  {
+                                                                                      "node":  "n33",
+                                                                                      "at":  "2026-12-26T13:24:03Z",
+                                                                                      "refs":  [
+                                                                                                   "scripts/prepare-native.mjs",
+                                                                                                   "README.md",
+                                                                                                   "apps/desktop/scripts/run-vitest.mjs",
+                                                                                                   "apps/desktop/src/renderer/src/lib/app-paths.ts",
+                                                                                                   "tests/desktop/bindings/app.mjs",
+                                                                                                   "tests/unit/run-unit.mjs",
+                                                                                                   ".rdd/changes/archive/2026-12-26-hand-by-hand/dev/implementation-notes.md"
+                                                                                               ]
+                                                                                  }
+                                                                              ],
+                                                      "parsed_at":  "2026-12-26T12:49:50Z"
+                                                  },
+                        "design/desktop-ux.md":  {
+                                                     "doc":  "design/desktop-ux.md",
+                                                     "files":  [
+
+                                                               ],
+                                                     "counts":  null,
+                                                     "parsed_counts":  {
+                                                                           "add":  0,
+                                                                           "modify":  0,
+                                                                           "delete":  0
+                                                                       },
+                                                     "warnings":  [
+
+                                                                  ],
+                                                     "invalid_lines":  [
+
+                                                                       ],
+                                                     "legacy":  false,
+                                                     "section_seen":  false,
+                                                     "fingerprint":  "28698:639338851297586230",
+                                                     "tasks":  [
+                                                                   1
+                                                               ],
+                                                     "citation_deviations":  [
+                                                                                 {
+                                                                                     "node":  "n33",
+                                                                                     "at":  "2026-12-26T13:24:03Z",
+                                                                                     "refs":  [
+                                                                                                  "scripts/prepare-native.mjs",
+                                                                                                  "README.md",
+                                                                                                  "apps/desktop/scripts/run-vitest.mjs",
+                                                                                                  "apps/desktop/src/renderer/src/lib/app-paths.ts",
+                                                                                                  "tests/desktop/bindings/app.mjs",
+                                                                                                  "tests/unit/run-unit.mjs",
+                                                                                                  ".rdd/changes/archive/2026-12-26-hand-by-hand/dev/implementation-notes.md"
+                                                                                              ]
+                                                                                 }
+                                                                             ],
+                                                     "parsed_at":  "2026-12-26T12:49:50Z"
+                                                 }
+                    },
+    "review_excluded_roles":  [
+
+                              ],
+    "archive_rel":  ".rdd/changes/archive/2026-12-26-hand-by-hand",
+    "conventions":  {
+                        "applied_at":  "2026-12-26T10:23:33Z",
+                        "path":  ".rdd/goal-trees/deliver-2026-12-26-hand-by-hand/report/architecture-conventions.md",
+                        "source":  "D:\\YaphetHayate\\projects\\handByHand\\.rdd\\changes\\archive\\2026-12-26-hand-by-hand\\report\\architecture-conventions.md"
+                    },
+    "run_id":  "deliver-2026-12-26-hand-by-hand",
+    "goal_root":  "n1",
+    "tasks":  {
+                  "7":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n23",
+                                           "CTO":  "n22"
+                                       },
+                            "container":  "n21",
+                            "requirement":  "requirements/tutor.md",
+                            "dep_task_ids":  [
+                                                 2,
+                                                 6
+                                             ],
+                            "title":  "AI 教学导师",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "9":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n29",
+                                           "CTO":  "n28"
+                                       },
+                            "container":  "n27",
+                            "requirement":  "requirements/generate.md",
+                            "dep_task_ids":  [
+                                                 2,
+                                                 8
+                                             ],
+                            "title":  "AI 课程生成",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "10":  {
+                             "initial_group":  [
+                                                   "CTO",
+                                                   "QA"
+                                               ],
+                             "stages":  {
+                                            "QA":  "n32",
+                                            "CTO":  "n31"
+                                        },
+                             "container":  "n30",
+                             "requirement":  "requirements/agent-course.md",
+                             "dep_task_ids":  [
+                                                  4,
+                                                  5,
+                                                  6
+                                              ],
+                             "title":  "Agent 开发示范课程",
+                             "nodes":  [
+
+                                       ]
+                         },
+                  "3":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n11",
+                                           "CTO":  "n10"
+                                       },
+                            "container":  "n9",
+                            "requirement":  "requirements/packages.md",
+                            "dep_task_ids":  [
+                                                 1
+                                             ],
+                            "title":  "课程包与课程管理",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "2":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n8",
+                                           "CTO":  "n7"
+                                       },
+                            "container":  "n6",
+                            "requirement":  "requirements/models.md",
+                            "dep_task_ids":  [
+                                                 1
+                                             ],
+                            "title":  "AI 服务管理",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "1":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "UX",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "CTO":  "n3",
+                                           "UX":  "n4",
+                                           "QA":  "n5",
+                                           "DEV":  "n33"
+                                       },
+                            "container":  "n2",
+                            "requirement":  "requirements/desktop.md",
+                            "dep_task_ids":  [
+
+                                             ],
+                            "title":  "桌面应用与本地工作台",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "4":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n14",
+                                           "CTO":  "n13"
+                                       },
+                            "container":  "n12",
+                            "requirement":  "requirements/study.md",
+                            "dep_task_ids":  [
+                                                 3
+                                             ],
+                            "title":  "学习工作台",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "6":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n20",
+                                           "CTO":  "n19"
+                                       },
+                            "container":  "n18",
+                            "requirement":  "requirements/checks.md",
+                            "dep_task_ids":  [
+                                                 4,
+                                                 5
+                                             ],
+                            "title":  "任务检查与通关",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "5":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n17",
+                                           "CTO":  "n16"
+                                       },
+                            "container":  "n15",
+                            "requirement":  "requirements/practice.md",
+                            "dep_task_ids":  [
+                                                 3
+                                             ],
+                            "title":  "实践环境管理",
+                            "nodes":  [
+
+                                      ]
+                        },
+                  "8":  {
+                            "initial_group":  [
+                                                  "CTO",
+                                                  "QA"
+                                              ],
+                            "stages":  {
+                                           "QA":  "n26",
+                                           "CTO":  "n25"
+                                       },
+                            "container":  "n24",
+                            "requirement":  "requirements/author.md",
+                            "dep_task_ids":  [
+                                                 3,
+                                                 4,
+                                                 6
+                                             ],
+                            "title":  "课程创作工作台",
+                            "nodes":  [
+
+                                      ]
+                        }
+              },
+    "auto_advance":  true,
+    "promulgated_at":  "2026-12-26T10:23:33Z",
+    "pushes":  {
+                   "n5":  {
+                              "last_ok_at":  "2026-12-26T13:24:10Z",
+                              "attempts":  [
+                                               {
+                                                   "at":  "2026-12-26T10:24:01Z",
+                                                   "ok":  true
+                                               },
+                                               {
+                                                   "ok":  true,
+                                                   "decision_refs":  [
+                                                                         "D12"
+                                                                     ],
+                                                   "reused_session_id":  "session-8696f7fd-d9e5-46c0-9122-f64fc9daa97f",
+                                                   "at":  "2026-12-26T13:24:10Z"
+                                               }
+                                           ],
+                              "needs_repush":  false
+                          },
+                   "n3":  {
+                              "last_ok_at":  "2026-12-26T12:27:48Z",
+                              "attempts":  [
+                                               {
+                                                   "at":  "2026-12-26T10:24:00Z",
+                                                   "ok":  true
+                                               },
+                                               {
+                                                   "ok":  true,
+                                                   "reused_session_id":  "session-6ddd5f0d-7239-4a64-82c4-c0031c6e2369",
+                                                   "at":  "2026-12-26T10:29:41Z"
+                                               },
+                                               {
+                                                   "ok":  true,
+                                                   "decision_refs":  [
+                                                                         "D12"
+                                                                     ],
+                                                   "reused_session_id":  "session-6ddd5f0d-7239-4a64-82c4-c0031c6e2369",
+                                                   "at":  "2026-12-26T12:27:48Z"
+                                               }
+                                           ],
+                              "needs_repush":  false
+                          },
+                   "n4":  {
+                              "last_ok_at":  "2026-12-26T12:27:47Z",
+                              "attempts":  [
+                                               {
+                                                   "at":  "2026-12-26T10:23:59Z",
+                                                   "ok":  true
+                                               },
+                                               {
+                                                   "ok":  true,
+                                                   "reused_session_id":  "session-362d6562-5a1d-483c-beac-eb3644c4e426",
+                                                   "at":  "2026-12-26T10:29:42Z"
+                                               },
+                                               {
+                                                   "ok":  true,
+                                                   "decision_refs":  [
+                                                                         "D12"
+                                                                     ],
+                                                   "reused_session_id":  "session-362d6562-5a1d-483c-beac-eb3644c4e426",
+                                                   "at":  "2026-12-26T12:27:47Z"
+                                               }
+                                           ],
+                              "needs_repush":  false
+                          },
+                   "n33":  {
+                               "last_ok_at":  "2026-12-26T13:00:55Z",
+                               "attempts":  [
+                                                {
+                                                    "ok":  true,
+                                                    "decision_refs":  [
+                                                                          "D12"
+                                                                      ],
+                                                    "at":  "2026-12-26T13:00:55Z"
+                                                }
+                                            ],
+                               "needs_repush":  false
+                           }
+               },
+    "shape":  "wake",
+    "format_version":  2,
+    "archive":  "D:\\YaphetHayate\\projects\\handByHand\\.rdd\\changes\\archive\\2026-12-26-hand-by-hand",
+    "review_mode":  "subagent",
+    "nodes":  {
+                  "n8":  {
+                             "task_id":  2,
+                             "stage":  "QA"
+                         },
+                  "n4":  {
+                             "task_id":  1,
+                             "stage":  "UX"
+                         },
+                  "n17":  {
+                              "task_id":  5,
+                              "stage":  "QA"
+                          },
+                  "n13":  {
+                              "task_id":  4,
+                              "stage":  "CTO"
+                          },
+                  "n31":  {
+                              "task_id":  10,
+                              "stage":  "CTO"
+                          },
+                  "n28":  {
+                              "task_id":  9,
+                              "stage":  "CTO"
+                          },
+                  "n20":  {
+                              "task_id":  6,
+                              "stage":  "QA"
+                          },
+                  "n16":  {
+                              "task_id":  5,
+                              "stage":  "CTO"
+                          },
+                  "n14":  {
+                              "task_id":  4,
+                              "stage":  "QA"
+                          },
+                  "n32":  {
+                              "task_id":  10,
+                              "stage":  "QA"
+                          },
+                  "n29":  {
+                              "task_id":  9,
+                              "stage":  "QA"
+                          },
+                  "n25":  {
+                              "task_id":  8,
+                              "stage":  "CTO"
+                          },
+                  "n11":  {
+                              "task_id":  3,
+                              "stage":  "QA"
+                          },
+                  "n3":  {
+                             "task_id":  1,
+                             "stage":  "CTO"
+                         },
+                  "n26":  {
+                              "task_id":  8,
+                              "stage":  "QA"
+                          },
+                  "n22":  {
+                              "task_id":  7,
+                              "stage":  "CTO"
+                          },
+                  "n19":  {
+                              "task_id":  6,
+                              "stage":  "CTO"
+                          },
+                  "n7":  {
+                             "task_id":  2,
+                             "stage":  "CTO"
+                         },
+                  "n5":  {
+                             "task_id":  1,
+                             "stage":  "QA"
+                         },
+                  "n10":  {
+                              "task_id":  3,
+                              "stage":  "CTO"
+                          },
+                  "n23":  {
+                              "task_id":  7,
+                              "stage":  "QA"
+                          },
+                  "n33":  {
+                              "task_id":  1,
+                              "stage":  "DEV"
+                          }
+              },
+    "goal":  {
+                 "source":  "requirements/overview.md",
+                 "title":  "手把手教学 V1.0｜Windows 桌面学习与课程创作"
+             },
+    "plan":  {
+                 "planned_at":  "2026-12-26T10:05:37Z",
+                 "stages":  [
+                                {
+                                    "id":  "S1",
+                                    "batches":  [
+                                                    [
+                                                        1
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "grafted",
+                                                             "criteria_items":  [
+                                                                                    "场景1：无登录启动",
+                                                                                    "场景5：重启后本地记录保留"
+                                                                                ],
+                                                             "node":  "n35",
+                                                             "slice":  "新安装打开空库与设置；用已有本地课程记录重启，核对课程与最近学习入口。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "无账号和 AI 也可用的 Windows 工作台",
+                                    "design_review":  {
+                                                          "reviewed_at":  "2026-12-26T12:57:44Z",
+                                                          "status":  "passed",
+                                                          "node":  null,
+                                                          "verdict":  "pass",
+                                                          "basis":  "all docs pass with zero blocking findings (engine-derived; design-review submit, mode=subagent)",
+                                                          "dev_batches":  [
+                                                                              [
+                                                                                  1
+                                                                              ]
+                                                                          ],
+                                                          "design_digest":  "9B8B571FBD994219048FEBC757DD7455E95C3D2BD3111D28F0DCDBECD339637C"
+                                                      },
+                                    "goal":  "首次启动与本地课程入口",
+                                    "task_ids":  [
+                                                     1
+                                                 ]
+                                },
+                                {
+                                    "id":  "S2",
+                                    "batches":  [
+                                                    [
+                                                        2,
+                                                        3
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "planned",
+                                                             "criteria_items":  [
+                                                                                    "场景3：配置个人模型",
+                                                                                    "场景4：跨机导入不带个人数据"
+                                                                                ],
+                                                             "node":  null,
+                                                             "slice":  "切换有效与无效配置；用完整样课在两台 Windows 电脑交换，核对目录、素材和权限提示，损坏包不入库。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "配置可验证，课程包可跨机导入",
+                                    "design_review":  {
+                                                          "reviewed_at":  null,
+                                                          "status":  "planned",
+                                                          "node":  null,
+                                                          "verdict":  null,
+                                                          "basis":  null
+                                                      },
+                                    "goal":  "接入个人服务并安全交换课程",
+                                    "task_ids":  [
+                                                     2,
+                                                     3
+                                                 ]
+                                },
+                                {
+                                    "id":  "S3",
+                                    "batches":  [
+                                                    [
+                                                        4,
+                                                        5
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "planned",
+                                                             "criteria_items":  [
+                                                                                    "场景1、2：选择环境，补齐缺项",
+                                                                                    "场景5：退出接续"
+                                                                                ],
+                                                             "node":  null,
+                                                             "slice":  "导入样课进入任务，测试平台启停与自建缺项修正；重启回到该任务；无环境课直接阅读。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "学习进度可恢复，两类环境均能就绪",
+                                    "design_review":  {
+                                                          "reviewed_at":  null,
+                                                          "status":  "planned",
+                                                          "node":  null,
+                                                          "verdict":  null,
+                                                          "basis":  null
+                                                      },
+                                    "goal":  "阅读课程并准备可选的实践环境",
+                                    "task_ids":  [
+                                                     4,
+                                                     5
+                                                 ]
+                                },
+                                {
+                                    "id":  "S4",
+                                    "batches":  [
+                                                    [
+                                                        6
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "planned",
+                                                             "criteria_items":  [
+                                                                                    "场景2：环境不影响判定",
+                                                                                    "场景5：失败、修正、解锁"
+                                                                                ],
+                                                             "node":  null,
+                                                             "slice":  "对同一任务在两种环境分别提交缺项与达标成果，核对必要条件和建议，复查后重启验证进度。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "同一成果在两条路径上一致通关",
+                                    "design_review":  {
+                                                          "reviewed_at":  null,
+                                                          "status":  "planned",
+                                                          "node":  null,
+                                                          "verdict":  null,
+                                                          "basis":  null
+                                                      },
+                                    "goal":  "按作者条件检查成果并推进",
+                                    "task_ids":  [
+                                                     6
+                                                 ]
+                                },
+                                {
+                                    "id":  "S5",
+                                    "batches":  [
+                                                    [
+                                                        7,
+                                                        8,
+                                                        10
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "planned",
+                                                             "criteria_items":  [
+                                                                                    "场景1、2：双环境完成示范课",
+                                                                                    "场景4：手编、试学与跨机学习",
+                                                                                    "场景5：导师指导和断开服务后继续"
+                                                                                ],
+                                                             "node":  null,
+                                                             "slice":  "示范课故意漏做一步，分级求助并改正，完成后运行项目；手编另一门课试学导出，另一台机器独立学习。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "Agent 主线可完成，手编课程可试学和分享",
+                                    "design_review":  {
+                                                          "reviewed_at":  null,
+                                                          "status":  "planned",
+                                                          "node":  null,
+                                                          "verdict":  null,
+                                                          "basis":  null
+                                                      },
+                                    "goal":  "可独立学习、求助和创作",
+                                    "task_ids":  [
+                                                     7,
+                                                     8,
+                                                     10
+                                                 ]
+                                },
+                                {
+                                    "id":  "S6",
+                                    "batches":  [
+                                                    [
+                                                        9
+                                                    ]
+                                                ],
+                                    "acceptance_point":  {
+                                                             "status":  "planned",
+                                                             "criteria_items":  [
+                                                                                    "场景3：修改大纲、生成、编辑、学习及中断恢复",
+                                                                                    "回归场景1、2、4、5：示范课、环境一致、跨机分享、失败恢复"
+                                                                                ],
+                                                             "node":  null,
+                                                             "slice":  "从学习目标生成课程，中断保留草稿，完成后编辑试学并跨机导入；整批联调后由 QA 对总览五条场景逐项复验。",
+                                                             "criteria_ref":  "requirements/overview.md#整体验收判据"
+                                                         },
+                                    "milestone":  "五条用户路径均有实测证据",
+                                    "design_review":  {
+                                                          "reviewed_at":  null,
+                                                          "status":  "planned",
+                                                          "node":  null,
+                                                          "verdict":  null,
+                                                          "basis":  null
+                                                      },
+                                    "goal":  "生成可学习和分享的课程并整体验收",
+                                    "task_ids":  [
+                                                     9
+                                                 ]
+                                }
+                            ],
+                 "source":  ".rdd/changes/archive/2026-12-26-hand-by-hand/plan.json",
+                 "applied_at":  "2026-12-26T10:23:32Z",
+                 "risks":  [
+                               {
+                                   "level":  "P1",
+                                   "note":  "用取消授权、跨机导入及损坏包验证；不得把导入当授权。",
+                                   "risk":  "外部课程越权或携带个人信息"
+                               },
+                               {
+                                   "level":  "P1",
+                                   "note":  "预备两台 Windows 验收环境及获授权的可用模型；缺失实测条件必须报告，不以模拟替代整体验收。",
+                                   "risk":  "环境与模型服务不可用"
+                               },
+                               {
+                                   "level":  "P1",
+                                   "note":  "以工作台为母版；设计审查复核变更范围与开发顺序，未解决争议不进入开发。",
+                                   "risk":  "后续入口和共享状态被并行改写"
+                               }
+                           ],
+                 "planner":  "planner",
+                 "revision":  1,
+                 "stage_accept_container":  "n34"
+             },
+    "pending_sync":  [
+
+                     ]
+}

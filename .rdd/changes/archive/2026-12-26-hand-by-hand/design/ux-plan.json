@@ -1,0 +1,95 @@
+{
+  "workspace": "handbyhand-v3",
+  "entry": "home/default",
+  "modules": [
+    {
+      "id": "home/default",
+      "task": 1,
+      "dependsOn": [],
+      "scope": "桌面应用外壳、全局导航、首页、课程库、设置、导入流程与最近学习入口的整页母版",
+      "excludes": "课程详情、创作正文、学习页正文、课程包处理、环境与判定规则",
+      "acceptance": "空库可见导入与创建入口；拒绝授权时导入不执行并说明原因；导入成功后课程进入课程库并显示开始学习，不生成最近学习记录；无真实学习记录时不渲染最近学习卡片，有记录时才指向最近实际学习的课程与任务",
+      "replica": {
+        "source": "shared",
+        "visualScope": "full-page",
+        "editable": [
+          "whole"
+        ],
+        "reuse": [],
+        "states": [
+          "empty",
+          "denied",
+          "imported",
+          "created",
+          "opening"
+        ],
+        "interactions": [
+          "import",
+          "deny",
+          "create",
+          "open"
+        ]
+      }
+    }
+  ],
+  "links": [],
+  "tests": [
+    {
+      "id": "empty",
+      "module": "home/default",
+      "scenario": "场景1：新安装无账号进入本地工作台，空库明确给出导入与创建入口，且不出现最近学习卡片",
+      "steps": [
+        { "visible": "#empty", "state": "empty" },
+        { "visible": "#import" },
+        { "visible": "#create" },
+        { "visible": "#nav-settings" },
+        { "hidden": "#recent" }
+      ],
+      "expect": "#empty"
+    },
+    {
+      "id": "permission",
+      "module": "home/default",
+      "scenario": "场景4：外部课程请求权限，拒绝后不执行任何操作并说明原因",
+      "steps": [
+        { "click": "#import", "interaction": "import" },
+        { "visible": "#import-dialog" },
+        { "visible": "#permission-block" },
+        { "click": "#deny", "interaction": "deny" },
+        { "visible": "#denied", "state": "denied" },
+        { "hidden": "#import-running" },
+        { "hidden": "#recent" }
+      ],
+      "expect": "#denied"
+    },
+    {
+      "id": "recent",
+      "module": "home/default",
+      "scenario": "场景1：导入课程后进入课程库并显示开始学习，无学习记录时不出现最近学习卡片；从课程卡开始学习进入打开过渡",
+      "steps": [
+        { "click": "#import", "interaction": "import" },
+        { "click": "#accept-import" },
+        { "visible": "#library-item-agent", "state": "imported" },
+        { "hidden": "#recent" },
+        { "click": "#start-agent", "interaction": "open" },
+        { "visible": "#opening", "state": "opening" }
+      ],
+      "expect": "#opening"
+    },
+    {
+      "id": "create",
+      "module": "home/default",
+      "scenario": "场景4：空库新建课程，课程进入课程库且不生成最近学习记录",
+      "steps": [
+        { "click": "#create", "interaction": "create" },
+        { "visible": "#create-dialog" },
+        { "fill": "#course-title", "value": "我的第一门课" },
+        { "click": "#confirm-create" },
+        { "hidden": "#empty", "state": "empty" },
+        { "visible": "#draft-card", "state": "created" },
+        { "hidden": "#recent" }
+      ],
+      "expect": "#draft-card"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+    "draft":  "direction-fix2",
+    "task":  1,
+    "preview":  "design/mockups/tasks/1/direction-fix2.html",
+    "branch":  "home-fix2",
+    "selected":  "E2 · 简洁清爽（GLM-5.4）+ CTO 对齐修正 + 快照确定性处理",
+    "model":  {
+                  "provider":  "glm",
+                  "source":  "derived",
+                  "derived_from":  [
+                                       "glm/glm-5.4"
+                                   ],
+                  "model":  "glm-5.4"
+              },
+    "view":  "home/default"
+}

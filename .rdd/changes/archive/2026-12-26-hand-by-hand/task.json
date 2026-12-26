@@ -1,0 +1,238 @@
+{
+    "archive":  "2026-12-26-hand-by-hand",
+    "generatedAt":  "2026-12-26T21:34:52",
+    "version":  1,
+    "tasks":  [
+                  {
+                      "remark":  "复合需求：桌面应用架构与首页/课程库交互耦合，先由 CTO 设计后交 UX",
+                      "id":  1,
+                      "ux_generation":  2,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/desktop-cto.md",
+                                             "status":  "ready"
+                                         },
+                                         {
+                                             "path":  "design/desktop-ux.md",
+                                             "status":  "ready"
+                                         }
+                                     ],
+                      "requirement":  "requirements/desktop.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  null,
+                      "lifecycle":  "completed",
+                      "title":  "桌面应用与本地工作台",
+                      "currentOwners":  [
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "涉及模型服务接入、凭证保护与本地配置架构",
+                      "id":  2,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/models-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/models.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "AI 服务管理",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "涉及课程包格式、完整性校验与安全边界",
+                      "id":  3,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/packages-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/packages.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "课程包与课程管理",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "复合需求：学习状态与跨模块数据流耦合交互设计，先由 CTO 设计后交 UX",
+                      "id":  4,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/study-cto.md",
+                                             "status":  "pending"
+                                         },
+                                         {
+                                             "path":  "design/study-ux.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/study.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "学习工作台",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "涉及平台环境、自建环境、授权与本地系统边界",
+                      "id":  5,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/practice-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/practice.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "实践环境管理",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "涉及检查器契约、课程规则与任务状态模型",
+                      "id":  6,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/checks-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/checks.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "任务检查与通关",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "涉及上下文组装、隐私边界与 AI 调用架构",
+                      "id":  7,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/tutor-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/tutor.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "AI 教学导师",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "复合需求：课程编辑数据模型与创作交互耦合，先由 CTO 设计后交 UX",
+                      "id":  8,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/author-cto.md",
+                                             "status":  "pending"
+                                         },
+                                         {
+                                             "path":  "design/author-ux.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/author.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "课程创作工作台",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "依赖模型服务及课程创作数据模型",
+                      "id":  9,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/generate-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/generate.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "AI 课程生成",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  },
+                  {
+                      "remark":  "课程内容与平台验收链路协同，依赖学习、环境和检查能力",
+                      "id":  10,
+                      "ux_generation":  0,
+                      "designDocs":  [
+                                         {
+                                             "path":  "design/agent-course-cto.md",
+                                             "status":  "pending"
+                                         }
+                                     ],
+                      "requirement":  "requirements/agent-course.md",
+                      "currentWorker":  [
+
+                                        ],
+                      "phase":  "DESIGN",
+                      "lifecycle":  "active",
+                      "title":  "Agent 开发示范课程",
+                      "currentOwners":  [
+                                            "CTO",
+                                            "QA"
+                                        ]
+                  }
+              ]
+}

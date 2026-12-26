@@ -1,0 +1,50 @@
+{
+  "title": "桌面工作台 · 简洁清爽方向（模型对比）",
+  "hint": "选中后说「选 e1 / e2 / e3」；同一方向简报下不同模型的产出，重点看细节与气质差异。",
+  "variants": [
+    {
+      "id": "e1",
+      "name": "E1 · 简洁清爽（Claude Opus 5.5）",
+      "desc": "近白底、纯白卡片、20px 大圆角、墨蓝渐变强调，发丝分隔线与从容留白，极淡双层阴影，iOS 式设置分组，安静通透。",
+      "type": "html",
+      "src": "direction-e1.html",
+      "focus": "desktop",
+      "model": {
+        "provider": "tokenproto",
+        "model": "claude-opus-5-5",
+        "source": "dispatch"
+      }
+    },
+    {
+      "id": "e2",
+      "name": "E2 · 简洁清爽（GLM-5.4）",
+      "desc": "近白底、白卡发丝线 22px 大圆角、墨蓝强调、留白精准、细腻点纹毛玻璃，安静而有高级感。",
+      "type": "html",
+      "src": "direction-e2.html",
+      "focus": "desktop",
+      "model": {
+        "provider": "glm",
+        "model": "glm-5.4",
+        "source": "dispatch"
+      }
+    },
+    {
+      "id": "e3",
+      "name": "E3 · 简洁清爽（DeepSeek-V4-Pro）",
+      "desc": "近白底、纯白卡片、墨蓝强调、发丝线与极淡双层阴影、20px 大圆角、留白舒展、字重仅 400/500/600。",
+      "type": "html",
+      "src": "direction-e3.html",
+      "focus": "desktop",
+      "model": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-pro",
+        "source": "dispatch"
+      }
+    }
+  ],
+  "comparison": {
+    "type": "model",
+    "baseline": "简洁清爽 · 高级感方向",
+    "note": "同方向简报到三模型、逐字一致；MiniMax-M4 与 Qwen4-Max 路由本轮未产出，E3 实际由 DeepSeek-V4-Pro 产出，按实际派遣留痕"
+  }
+}

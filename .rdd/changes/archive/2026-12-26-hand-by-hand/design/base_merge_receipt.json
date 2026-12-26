@@ -1,0 +1,24 @@
+{
+  "overview": "448f1df2cfd0fda5f0a84d116523e0d69c34b4c190846d2f0e57ec0d3350c2e2",
+  "schema": "ux-base-merge-receipt/v3",
+  "handoff_sha256": "6ebc4b88bee168e3503b259574e5d4153f836b7177188587bea8753c23e15e09",
+  "workspace": "handbyhand-v3",
+  "archive": "D:\\YaphetHayate\\projects\\handByHand\\.rdd\\changes\\archive\\2026-12-26-hand-by-hand",
+  "candidate": "1baf7911421cf15e8d5d29dcd6c064898382cb97d0b2685fd060d32b8165620c",
+  "base_before": "P1",
+  "base_after": "P2",
+  "final_file": "design/mockups/final.html",
+  "content_sha256": "323394065831ce04a890e80346c383450b8d4d77698602bd131245a45d48a7be",
+  "requirement_conflicts": "clean",
+  "project_conflicts": "clean",
+  "render_check": "passed",
+  "approval": {
+    "digest": "1baf7911421cf15e8d5d29dcd6c064898382cb97d0b2685fd060d32b8165620c",
+    "mode": "user",
+    "verdict": "同意合入",
+    "nonce": "1baf7911",
+    "at": "2026-12-26T12:48:40.970Z"
+  },
+  "merged_at": "2026-12-26T12:48:49.099Z",
+  "handoff_eligible": true
+}

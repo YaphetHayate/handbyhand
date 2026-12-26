@@ -1,0 +1,109 @@
+{
+  "format_version": 4,
+  "boundaries": [
+    {
+      "task": 1,
+      "title": "桌面应用与本地工作台",
+      "archive": "2026-12-26-hand-by-hand",
+      "entry": "home/default",
+      "modules": [
+        {
+          "id": "home/default",
+          "task": 1,
+          "dependsOn": [],
+          "scope": "桌面应用外壳、全局导航、首页、课程库、设置、导入流程与最近学习入口的整页母版",
+          "excludes": "课程详情、创作正文、学习页正文、课程包处理、环境与判定规则",
+          "acceptance": "空库可见导入与创建入口；拒绝授权时导入不执行并说明原因；导入成功后课程进入课程库并显示开始学习，不生成最近学习记录；无真实学习记录时不渲染最近学习卡片，有记录时才指向最近实际学习的课程与任务",
+          "replica": {
+            "source": "shared",
+            "visualScope": "full-page",
+            "editable": [
+              "whole"
+            ],
+            "reuse": [],
+            "states": [
+              "empty",
+              "denied",
+              "imported",
+              "created",
+              "opening"
+            ],
+            "interactions": [
+              "import",
+              "deny",
+              "create",
+              "open"
+            ]
+          }
+        }
+      ],
+      "links": [],
+      "scenarios": [
+        {
+          "id": "empty",
+          "scenario": "场景1：新安装无账号进入本地工作台，空库明确给出导入与创建入口，且不出现最近学习卡片",
+          "expect": "#empty"
+        },
+        {
+          "id": "permission",
+          "scenario": "场景4：外部课程请求权限，拒绝后不执行任何操作并说明原因",
+          "expect": "#denied"
+        },
+        {
+          "id": "recent",
+          "scenario": "场景1：导入课程后进入课程库并显示开始学习，无学习记录时不出现最近学习卡片；从课程卡开始学习进入打开过渡",
+          "expect": "#opening"
+        },
+        {
+          "id": "create",
+          "scenario": "场景4：空库新建课程，课程进入课程库且不生成最近学习记录",
+          "expect": "#draft-card"
+        }
+      ]
+    }
+  ],
+  "release": "P2",
+  "mockups": [
+    {
+      "file": "design/mockups/final.html",
+      "status": "定稿"
+    }
+  ],
+  "targets": [
+    {
+      "task": 1,
+      "view": "home/default",
+      "branch": "home-fix4",
+      "source": {
+        "view": "home/default",
+        "task": 1,
+        "branch": "home-fix4",
+        "draft": "direction-rework2",
+        "selected": "D12：最近学习仅由 #4 真实记录驱动，无记录时隐藏；沿用 E2 视觉",
+        "preview": "design/mockups/tasks/1/direction-rework2.html",
+        "model": {
+          "provider": "glm",
+          "model": "glm-5.4",
+          "source": "derived",
+          "derived_from": [
+            "glm/glm-5.4"
+          ]
+        }
+      },
+      "version": "b1ec0cd66166f5cf474e5145fb2e7247d3816742f3ed7e89814169aa5e863864",
+      "docs": [
+        [
+          "design/desktop-ux.md",
+          "27c3d1c5d4d9a3abfdb8d6f02bb1d0c3135b2c0141b16efcfdd1c00b948838ee"
+        ]
+      ],
+      "draft": {
+        "id": "direction-rework2",
+        "snapshot": "ffe890f972d8c97c87c1515d26fac080420df9bf2b6e2ccd3b1ab62f524f4292",
+        "proposal": "019730432114c17a9dbf8fd71b0312ba492a1b4b88ff6890ce1c1573adfe893d",
+        "source": "cffebee1e4ed507cfef1de339da0960e0586fdb6b1b32ed8367e2262cf3ed18c",
+        "preview": "323394065831ce04a890e80346c383450b8d4d77698602bd131245a45d48a7be"
+      }
+    }
+  ]
+}

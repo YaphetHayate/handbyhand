@@ -1,0 +1,890 @@
+{
+  "feature": "desktop-workbench",
+  "status": "active",
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "全新安装无账号启动直接进入首页",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，未注册未登录，未配置 AI 服务",
+      "steps": [
+        "以全新本机 profile 启动应用",
+        "观察启动后出现的界面与拦截项",
+        "进入首页并读取首页标题"
+      ],
+      "expected": "不出现登录或注册界面，直接进入首页且首页有可辨识标题",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/shell/AppShell.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-001",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-001"
+    },
+    {
+      "id": "TC-002",
+      "title": "首页课程库设置三处可辨识且返回行为一致",
+      "type": "positive",
+      "priority": "P1",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，未配置 AI 服务",
+      "steps": [
+        "启动应用并读取主导航项文案",
+        "依次进入课程库、设置并返回首页",
+        "每次停留时读取导航高亮项"
+      ],
+      "expected": "导航文案为首页/课程库/设置且可辨识，停留的页面与高亮项一致，返回后仍在工作台、不出现登录拦截",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/shell/AppShell.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/routes.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-002",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-002"
+    },
+    {
+      "id": "TC-003",
+      "title": "空课程库同时给出导入与创建入口",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，课程库为空",
+      "steps": [
+        "启动应用并进入课程库",
+        "读取空状态下的可用入口"
+      ],
+      "expected": "课程列表为空，空状态同时提供「导入」与「创建」两个可用入口",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/components/EmptyLibrary.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-003",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-003"
+    },
+    {
+      "id": "TC-004",
+      "title": "无记录时首页不虚构课程与进度",
+      "type": "negative",
+      "priority": "P1",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，无任何课程与学习记录",
+      "steps": [
+        "启动应用并读取课程库",
+        "读取最近学习",
+        "读取首页条目"
+      ],
+      "expected": "课程库为空，最近学习为空，首页不出现最近学习或进度类条目",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-004",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-004"
+    },
+    {
+      "id": "TC-005",
+      "title": "未配置 AI 服务时三处仍可达且不阻塞无关入口",
+      "type": "exception",
+      "priority": "P1",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，AI 服务未配置",
+      "steps": [
+        "读取 AI 服务配置状态",
+        "依次进入首页、课程库、设置"
+      ],
+      "expected": "AI 未配置时三处均可到达，AI 入口标记为未配置但不阻塞其他入口",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/components/EmptyLibrary.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-005",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-005"
+    },
+    {
+      "id": "TC-006",
+      "title": "断网状态下启动与三处导航不受影响",
+      "type": "exception",
+      "priority": "P1",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，网络不可用，AI 未配置",
+      "steps": [
+        "在断网状态启动应用",
+        "依次进入首页、课程库、设置",
+        "读取空课程库"
+      ],
+      "expected": "断网时三处仍可到达，空课程库返回空列表而不是网络错误",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/shell/AppShell.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-006",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-006"
+    },
+    {
+      "id": "TC-007",
+      "title": "设置页说明数据仅本机且不提供账号登录入口",
+      "type": "negative",
+      "priority": "P2",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，未配置 AI 服务",
+      "steps": [
+        "进入设置页",
+        "读取页面可见文案与可交互入口"
+      ],
+      "expected": "设置页写明数据只保存在本机、无需登录，且不提供登录或注册入口",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/SettingsPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-007",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-007"
+    },
+    {
+      "id": "TC-010",
+      "title": "课程入库后按名称在课程库列出并可打开",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile；课程经应用自身途径入库（导入或创建）",
+      "steps": [
+        "使一门课程入库",
+        "读取课程库列表",
+        "按课程名称打开该课程"
+      ],
+      "expected": "课程按原名称在课程库出现一次，按名称打开命中该课程",
+      "crossFeature": [
+        "course-packages"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-010",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-010"
+    },
+    {
+      "id": "TC-011",
+      "title": "按名称打开的课程页属于该课程本身",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，最近学习记录指向课程 B 的任务 B-T2",
+      "steps": [
+        "在课程 B 学习任务 B-T2 使最近学习指向 B",
+        "回到课程库按名称打开课程 A",
+        "读取打开后页面所属课程与最近学习"
+      ],
+      "expected": "打开的页面属于课程 A，不带入课程 B 的任务，最近学习仍指向课程 B 的 B-T2",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-011",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-011"
+    },
+    {
+      "id": "TC-012",
+      "title": "两门课程分别学习后最近学习指向最后实际学习的一门",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程",
+      "steps": [
+        "在课程 A 学习任务 A-T1",
+        "在课程 B 学习任务 B-T2",
+        "读取首页最近学习"
+      ],
+      "expected": "最近学习指向课程 B 的任务 B-T2",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/study/StudyPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-012",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-012"
+    },
+    {
+      "id": "TC-013",
+      "title": "最近学习不混用另一门课程的进度",
+      "type": "negative",
+      "priority": "P0",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，两门均学过不同任务",
+      "steps": [
+        "在课程 A 学习任务 A-T1",
+        "在课程 B 学习任务 B-T1",
+        "读取最近学习后按名称打开课程 A 并再次读取最近学习"
+      ],
+      "expected": "最近学习指向课程 B 的 B-T1；课程 A 的页面不出现 B 的任务，打开课程 A 也不改写最近学习",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-013",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-013"
+    },
+    {
+      "id": "TC-014",
+      "title": "多次来回切换后最近学习等于最后一次实际学习",
+      "type": "boundary",
+      "priority": "P1",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程",
+      "steps": [
+        "按 A-T1、B-T1、A-T2、B-T2、A-T1 顺序依次学习",
+        "每次学习后读取最近学习"
+      ],
+      "expected": "每次最近学习都等于该次实际学习的课程与任务，不残留上一次指向",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-014",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-014"
+    },
+    {
+      "id": "TC-015",
+      "title": "课程名称含中文空格标点时原样显示并可按名称定位",
+      "type": "boundary",
+      "priority": "P1",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机可入库课程",
+      "steps": [
+        "以名称「Rust 入门 · 第 2 版（Beta）」使课程入库",
+        "读取课程库显示名称",
+        "按该名称打开课程"
+      ],
+      "expected": "名称原样显示且可按完整名称定位到该课程",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-015",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-015"
+    },
+    {
+      "id": "TC-016",
+      "title": "课程库按名称查找相似课程不串课",
+      "type": "boundary",
+      "priority": "P2",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库「Rust 入门」与「Rust 入门 2」两门相似课程",
+      "steps": [
+        "在课程库按「Rust」查找并读取结果",
+        "按「Rust 入门 2」查找并读取结果",
+        "分别打开两门课程并读取所属课程"
+      ],
+      "expected": "关键字查找列出两门相似课程，完整名称查找只保留目标课程，打开分别命中各自课程",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-016",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-016"
+    },
+    {
+      "id": "TC-017",
+      "title": "作者试学不改变最近学习指向",
+      "type": "exception",
+      "priority": "P1",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，课程 A 已有正式学习记录；需要 #8 课程创作工作台提供试学入口",
+      "steps": [
+        "在课程 A 学习任务 A-T1",
+        "对课程 B 发起作者试学并进入任务 B-T1",
+        "读取最近学习"
+      ],
+      "expected": "最近学习仍指向课程 A 的任务 A-T1，试学不参与最近学习（D12）",
+      "crossFeature": [
+        "course-authoring"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/author/AuthorPage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "manual"
+      },
+      "status": "active",
+      "codeRef": null
+    },
+    {
+      "id": "TC-018",
+      "title": "最近学习指向的课程被移除后不虚构记录",
+      "type": "exception",
+      "priority": "P2",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，课程 A 为最近学习对象",
+      "steps": [
+        "在课程 A 学习任务 A-T1",
+        "从本机移除课程 A",
+        "读取课程库与最近学习"
+      ],
+      "expected": "课程 A 不再出现在课程库，其余课程不受影响，最近学习不再指向课程 A",
+      "crossFeature": [
+        "course-packages"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-018",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-018"
+    },
+    {
+      "id": "TC-020",
+      "title": "重启后已导入课程仍在课程库并可打开",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库一门课程",
+      "steps": [
+        "使一门课程入库",
+        "正常关闭应用并重新打开",
+        "读取课程库并按名称打开该课程"
+      ],
+      "expected": "课程仍在课程库中且可打开",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/database.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-020",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-020"
+    },
+    {
+      "id": "TC-021",
+      "title": "重启后继续学习返回重启前的任务",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库一门课程并在任务 T2 学习过",
+      "steps": [
+        "在任务 T2 学习",
+        "正常关闭应用并重新打开",
+        "读取最近学习并继续学习"
+      ],
+      "expected": "最近学习仍指向该课程任务 T2，继续学习回到 T2",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/components/RecentLearningCard.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-021",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-021"
+    },
+    {
+      "id": "TC-022",
+      "title": "重启后打开课程不跳到其他课程且最近学习指向不变",
+      "type": "negative",
+      "priority": "P0",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，课程 A 停在 A-T2，课程 B 停在 B-T1",
+      "steps": [
+        "分别在课程 A、B 学习不同任务",
+        "正常关闭应用并重新打开",
+        "打开课程 A 与课程 B，并读取最近学习"
+      ],
+      "expected": "两门课程的页面各归其课程、互不带入对方任务，最近学习仍指向课程 B 的 B-T1",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-022",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-022"
+    },
+    {
+      "id": "TC-023",
+      "title": "异常终止后重新打开课程可用且进度不损坏",
+      "type": "exception",
+      "priority": "P1",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库一门课程并在任务 T2 学习过",
+      "steps": [
+        "在任务 T2 学习",
+        "强制结束应用进程后重新打开",
+        "读取课程库、最近学习并打开课程"
+      ],
+      "expected": "课程仍可用不损坏，最近学习仍指向该课程已保存过的任务",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/database.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-023",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-023"
+    },
+    {
+      "id": "TC-024",
+      "title": "重启后未配置 AI 且断网仍可打开课程阅读且不写记录",
+      "type": "boundary",
+      "priority": "P1",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库一门课程，AI 未配置且网络不可用",
+      "steps": [
+        "在断网且未配置 AI 时使课程入库",
+        "关闭并重新打开应用",
+        "打开课程并读取页面文案与最近学习"
+      ],
+      "expected": "仍可打开课程阅读并显示课程名称，仅打开阅读不生成最近学习记录（R26、D12）",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/study/StudyPage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-024",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-024"
+    },
+    {
+      "id": "TC-025",
+      "title": "连续多次重启后最近学习指向保持稳定",
+      "type": "boundary",
+      "priority": "P2",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库一门课程并在任务 T1 学习过",
+      "steps": [
+        "在任务 T1 学习",
+        "连续三次关闭并重新打开应用，每次读取最近学习"
+      ],
+      "expected": "每次重启后最近学习都仍指向该课程任务 T1",
+      "crossFeature": [
+        "study-workbench"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-025",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-025"
+    },
+    {
+      "id": "TC-019",
+      "title": "课程库非空但无学习记录时不渲染最近学习",
+      "type": "positive",
+      "priority": "P0",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "本机已入库两门课程，没有任何正式学习记录",
+      "steps": [
+        "在首页读取最近学习区域与课程卡主操作",
+        "进入课程库读取课程卡主操作"
+      ],
+      "expected": "首页与课程库都不渲染最近学习区域，两门课程的主操作均为「开始学习」且不带任务参数（D12）",
+      "crossFeature": [],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/LibraryPage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-019",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-019"
+    },
+    {
+      "id": "TC-026",
+      "title": "课程入库与新建课程入口不生成最近学习记录",
+      "type": "negative",
+      "priority": "P1",
+      "acceptance": "AC-1.2",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile，无课程与学习记录",
+      "steps": [
+        "使一门课程入库并读取最近学习",
+        "从首页进入「新建课程」入口并读取最近学习",
+        "返回首页读取最近学习区域"
+      ],
+      "expected": "入库与进入新建课程入口都不生成最近学习记录，首页不出现最近学习区域（D12：导入、草稿不写记录）",
+      "crossFeature": [
+        "course-packages",
+        "course-authoring"
+      ],
+      "targets": [
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/author/AuthorPage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        }
+      ],
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/desktop.cases.mjs",
+        "selector": "TC-026",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/desktop.cases.mjs::TC-026"
+    },
+    {
+      "id": "TC-027",
+      "title": "集成验收切片：新装空库与设置后入库学习，重启仍可打开并接续最近学习",
+      "priority": "P0",
+      "type": "positive",
+      "acceptance": "AC-1.3",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "全新本机 profile（未登录、未配置 AI）；整条链路在同一 profile 内连续走完",
+      "steps": [
+        "以全新 profile 启动应用，读取登录/注册界面与首页标题",
+        "进入课程库读取课程数与空状态入口，再进入设置页读取本机与无账号说明",
+        "经应用自身登记契约使一门课程入库，读取最近学习（应为空）",
+        "进入该课程任务 T3 的正式学习，回到首页读取最近学习入口与课程主操作",
+        "正常关闭应用并用同一 profile 重新启动",
+        "重启后读取课程库、最近学习与首页入口，并按名称打开课程读取任务位置"
+      ],
+      "expected": "全程不出现登录/注册界面；空库给出导入与创建入口；入库不写记录、正式学习后首页出现最近学习且课程主操作为「继续学习」；重启后课程仍在库、最近学习与入口仍指向该课程任务 T3，继续学习回到 T3",
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/components/RecentLearningCard.tsx"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        }
+      ],
+      "cache": false,
+      "execution": {
+        "runner": "node",
+        "file": "tests/desktop/acceptance-s1.mjs",
+        "selector": "TC-027",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/desktop/acceptance-s1.mjs::TC-027"
+    }
+  ],
+  "relatedCode": [
+    "apps/desktop/src/renderer/src/pages/HomePage.tsx",
+    "apps/desktop/src/renderer/src/shell/AppShell.tsx",
+    "apps/desktop/src/renderer/src/routes.ts",
+    "apps/desktop/src/renderer/src/components/EmptyLibrary.tsx",
+    "apps/desktop/src/renderer/src/pages/LibraryPage.tsx",
+    "apps/desktop/src/renderer/src/lib/course-primary-action.ts",
+    "apps/desktop/src/renderer/src/pages/SettingsPage.tsx",
+    "apps/desktop/src/main/modules/library.ts",
+    "apps/desktop/src/main/modules/recent.ts",
+    "apps/desktop/src/renderer/src/pages/study/StudyPage.tsx",
+    "apps/desktop/src/renderer/src/pages/author/AuthorPage.tsx",
+    "apps/desktop/src/main/database.ts",
+    "apps/desktop/src/renderer/src/components/RecentLearningCard.tsx"
+  ],
+  "testCode": [
+    "tests/desktop/desktop.cases.mjs",
+    "tests/desktop/acceptance-s1.mjs"
+  ]
+}

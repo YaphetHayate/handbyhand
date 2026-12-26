@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+
+# pnpm 11 通过 allowBuilds 声明允许执行安装脚本的依赖（写入 pnpm-workspace.yaml）。
+# electron 需要安装脚本放置运行时二进制；esbuild 需要放置平台可执行文件。
+# better-sqlite3 的原生模块不用它的安装脚本编译（本机无 C++ 工具链），
+# 由根目录 postinstall（scripts/prepare-native.mjs）放置 Electron ABI 预编译产物。
+allowBuilds:
+  electron: true
+  esbuild: true
+  better-sqlite3: false
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+
+# pnpm run/exec 前不再自动补装依赖（曾触发 better-sqlite3 的 node-gyp 重编译并失败）。
+verifyDepsBeforeRun: false

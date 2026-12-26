@@ -1,0 +1,12 @@
+{
+  "schema": "ux-base-snapshot/v1",
+  "workspace": "handbyhand-v1",
+  "task": 1,
+  "branch": "home-fix2",
+  "view": "home/default",
+  "revision": "P0",
+  "start": 7,
+  "source": "workspace",
+  "sha": "d2474495f63d1e5f5da1e55e36fa83a728c40a754e81136f610f1d77aba74305",
+  "pages": "bf4ab18b2c26f32c12dfb713effcbd25f985417d3b710730101bae7cdc06c713"
+}

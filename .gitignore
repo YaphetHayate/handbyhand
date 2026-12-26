@@ -1,0 +1,22 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+coverage/
+.hbb-profiles/
+
+# RDD 引擎安装与运行期状态：可由 coderdd 重装或由运行重建，不入库
+.rdd/skills/
+.rdd/backups/
+.rdd/visual-base/
+.rdd/visual-workspaces/
+.rdd/goal-trees/*/state/
+.rdd/goal-trees/*/.lock
+.agents/
+.claude/
+.opencode/
+.zcode/

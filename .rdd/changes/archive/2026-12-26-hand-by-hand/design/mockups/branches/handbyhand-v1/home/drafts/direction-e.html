@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手把手 · 本地工作台</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f5f5f7;
+    --panel:#ffffff;
+    --panel-2:#f5f6f8;
+    --line:#e8e9ed;
+    --line-strong:#dcdde2;
+    --hairline:rgba(60,60,67,.12);
+    --ink:#1d1d1f;
+    --ink-2:#515154;
+    --ink-3:#6e6e73;
+    --accent:#0071e3;
+    --accent-deep:#0060c0;
+    --accent-soft:#e8f1fd;
+    --danger:#d73a49;
+    --danger-soft:#fff2f3;
+    --ok:#1f7a4d;
+    --ok-soft:#e9f6ef;
+    --warn-soft:#fdf5e3;
+    --warn-ink:#7a5410;
+    --radius:20px;
+    --radius-sm:12px;
+    --shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px -12px rgba(0,0,0,.10);
+    --shadow-pop:0 2px 6px rgba(0,0,0,.04),0 24px 64px -20px rgba(0,0,0,.22);
+    --sidebar-w:248px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#1c1c1e;
+    --panel:#242426;
+    --panel-2:#2c2c2e;
+    --line:#3a3a3c;
+    --line-strong:#48484a;
+    --hairline:rgba(255,255,255,.10);
+    --ink:#f5f5f7;
+    --ink-2:#a1a1a6;
+    --ink-3:#8e8e93;
+    --accent:#2f90ff;
+    --accent-deep:#5aa6ff;
+    --accent-soft:#16273d;
+    --danger:#ff6b6b;
+    --danger-soft:#3a2226;
+    --ok:#4cc38a;
+    --ok-soft:#16301f;
+    --warn-soft:#33290f;
+    --warn-ink:#e0b341;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.6);
+    --shadow-pop:0 2px 8px rgba(0,0,0,.4),0 24px 64px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  [hidden]{display:none !important}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:14px;
+    line-height:1.55;
+    letter-spacing:-.006em;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:var(--accent);text-decoration:none}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2.5px;border-radius:6px}
+  button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease,opacity .18s ease}
+  .app{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh}
+  .skip{position:absolute;left:12px;top:-44px;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:8px 14px;z-index:30;box-shadow:var(--shadow)}
+  .skip:focus{top:12px}
+
+  /* 侧栏 */
+  .sidebar{
+    display:flex;flex-direction:column;gap:22px;
+    padding:26px 16px 20px;
+    background:var(--panel);
+    border-right:1px solid var(--hairline);
+    position:sticky;top:0;height:100vh;
+  }
+  .brand{display:flex;align-items:center;gap:11px;padding:2px 10px 0}
+  .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(160deg,#3a9bff,#0071e3);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px -4px rgba(0,113,227,.55)}
+  .brand-mark svg{width:19px;height:19px}
+  .brand-name{font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .brand-sub{display:block;font-size:11px;color:var(--ink-3);font-weight:400;letter-spacing:.02em;margin-top:1px}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav button{
+    display:flex;align-items:center;gap:11px;width:100%;
+    padding:9px 12px;border:0;border-radius:11px;background:transparent;
+    color:var(--ink-2);text-align:left;cursor:pointer;font-size:13.5px;font-weight:500;
+  }
+  .nav button svg{width:18px;height:18px;flex:none;opacity:.65}
+  .nav button:hover{background:var(--panel-2);color:var(--ink)}
+  .nav button:hover svg{opacity:1}
+  .nav button:focus-visible{outline-offset:1px}
+  .nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+  .nav button[aria-current="page"] svg{opacity:1}
+  .sidebar-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px}
+  .storage{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);font-weight:500}
+  .dot{width:7px;height:7px;border-radius:50%;background:#34c759;flex:none;box-shadow:0 0 0 3px rgba(52,199,89,.15)}
+  .local-note{font-size:11.5px;color:var(--ink-3);line-height:1.55}
+  .version{font-size:11px;color:var(--ink-3);letter-spacing:.01em}
+
+  /* 主区 */
+  .main{min-width:0;display:flex;flex-direction:column}
+  .topbar{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:30px 40px 16px;border-bottom:1px solid transparent}
+  .page-head{min-width:0;flex:1 1 320px}
+  .page-title{font-size:26px;font-weight:700;letter-spacing:-.022em}
+  .page-sub{margin-top:5px;color:var(--ink-2);font-size:13.5px;letter-spacing:-.005em}
+  .actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);padding:8px 16px;font-size:13px;font-weight:550;cursor:pointer;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+  .btn:hover{background:var(--panel-2);border-color:var(--line-strong);box-shadow:0 2px 6px -1px rgba(0,0,0,.08)}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:15px;height:15px}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 4px 14px -4px rgba(0,113,227,.45)}
+  .btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;box-shadow:0 6px 18px -4px rgba(0,113,227,.55)}
+  .btn-ghost{border-color:transparent;background:transparent;color:var(--accent);box-shadow:none;font-weight:550}
+  .btn-ghost:hover{background:var(--accent-soft);color:var(--accent-deep);box-shadow:none}
+  .btn[disabled],.btn[aria-disabled="true"]{cursor:not-allowed;background:var(--panel-2);color:var(--ink-3);border-color:transparent;box-shadow:none;opacity:.85}
+  .btn[disabled]:hover{transform:none}
+  .ai-wrap{position:relative;display:inline-flex}
+  .ai-hint{font-size:11.5px;color:var(--ink-3);margin-left:2px;align-self:center}
+
+  .content{padding:24px 40px 56px;min-width:0;flex:1}
+  .view[hidden]{display:none}
+  .view{display:flex;flex-direction:column;gap:30px;max-width:1080px}
+
+  /* 空态 */
+  .empty{border:1px solid var(--hairline);border-radius:var(--radius);background:var(--panel);padding:40px 40px 34px;box-shadow:var(--shadow)}
+  .empty h2{font-size:21px;font-weight:700;letter-spacing:-.018em}
+  .empty p{color:var(--ink-2);margin-top:8px;max-width:52ch;font-size:13.5px}
+  .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .way{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:20px;border-radius:var(--radius-sm);border:1px solid var(--hairline);background:var(--panel-2)}
+  button.way{cursor:pointer}
+  button.way:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px);box-shadow:0 10px 28px -14px rgba(0,113,227,.4)}
+  button.way:active{transform:translateY(0)}
+  .way-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--hairline);box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .way-icon svg{width:18px;height:18px;color:var(--accent)}
+  .way-title{font-weight:650;font-size:14px;letter-spacing:-.01em}
+  .way-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+  .way[aria-disabled="true"]{cursor:not-allowed;opacity:.9;background:var(--panel-2)}
+  .way[aria-disabled="true"] .way-icon{background:var(--panel-2)}
+  .way[aria-disabled="true"] .way-icon svg{color:var(--ink-3)}
+  .way-note{font-size:11.5px;color:var(--ink-3)}
+
+  /* 区块 */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .section-title{font-size:17px;font-weight:700;letter-spacing:-.015em}
+  .section-meta{font-size:12.5px;color:var(--ink-3)}
+  .link-btn{border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:550;cursor:pointer;padding:6px 10px;border-radius:999px}
+  .link-btn:hover{background:var(--accent-soft);color:var(--accent-deep)}
+
+  /* 最近学习 */
+  .recent-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:22px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--hairline);box-shadow:var(--shadow)}
+  .cover{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:linear-gradient(140deg,#e3f0ff,#f3f7fc);min-height:124px;display:flex;align-items:flex-end;padding:14px;border:1px solid var(--hairline)}
+  .cover svg{position:absolute;right:-16px;top:-14px;width:118px;height:118px;opacity:.14;color:var(--accent)}
+  .cover-tag{position:relative;font-size:11px;letter-spacing:.02em;color:var(--accent-deep);font-weight:600;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:3px 10px;border-radius:999px}
+  .recent-body{min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .recent-title{font-size:20px;font-weight:700;letter-spacing:-.018em}
+  .recent-meta{font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:5px}
+  .recent-position{display:inline-flex;align-items:center;gap:6px;color:var(--warn-ink);background:var(--warn-soft);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:550}
+  .recent-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .progress{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-3)}
+  .bar{width:150px;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .4s ease}
+
+  /* 课程网格 */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .course{display:flex;gap:15px;padding:16px;border-radius:var(--radius-sm);border:1px solid var(--hairline);background:var(--panel);min-width:0}
+  .course:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-1px)}
+  .course-cover{width:76px;height:76px;border-radius:14px;flex:none;background:linear-gradient(150deg,#e3f0ff,#d4e7fb);display:grid;place-items:center;color:var(--accent-deep);border:1px solid var(--hairline)}
+  .course-cover svg{width:30px;height:30px}
+  .course-cover.draft{background:linear-gradient(150deg,#f6f2ea,#ece5d6);color:#8a7a52}
+  .course-main{min-width:0;display:flex;flex-direction:column;gap:6px;flex:1}
+  .course-title{font-size:15px;font-weight:650;letter-spacing:-.012em;overflow-wrap:anywhere}
+  .course-meta{font-size:12px;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:550;border-radius:999px;padding:2px 10px;background:var(--panel-2);border:1px solid var(--hairline);color:var(--ink-2)}
+  .badge.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+  .badge.draft{background:var(--warn-soft);border-color:transparent;color:var(--warn-ink)}
+  .course-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+  .course-note{font-size:12px;color:var(--ink-3)}
+  .course-action{margin-left:auto}
+
+  /* 课程库工具条 */
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .search{position:relative;flex:1 1 260px;min-width:0}
+  .search input{width:100%;border:1px solid var(--line-strong);background:var(--panel);border-radius:999px;padding:10px 14px 10px 38px;font:inherit;font-size:13px;color:var(--ink);box-shadow:0 1px 1px rgba(0,0,0,.02)}
+  .search input:hover{border-color:var(--ink-3)}
+  .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+  .search input::placeholder{color:var(--ink-3)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink-3)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line-strong);background:var(--panel);border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:550;cursor:pointer;color:var(--ink-2)}
+  .chip:hover{border-color:var(--ink-3);color:var(--ink);background:var(--panel-2)}
+  .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-deep);font-weight:650}
+  .list-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .list-empty{padding:36px;text-align:center;color:var(--ink-2);border:1px dashed var(--line-strong);border-radius:var(--radius-sm);background:transparent;font-size:13px}
+
+  /* 通知 / 状态 */
+  .notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--radius-sm);background:var(--danger-soft);color:var(--danger);border:1px solid rgba(215,58,73,.2);font-size:13px}
+  .notice svg{width:18px;height:18px;flex:none;margin-top:1px}
+  .notice strong{font-weight:650}
+  .notice .link-btn{color:var(--danger);text-decoration:underline;font-size:12.5px}
+
+  /* 设置 */
+  .settings{display:flex;flex-direction:column;gap:16px;max-width:720px}
+  .card{border:1px solid var(--hairline);border-radius:var(--radius);background:var(--panel);padding:20px 22px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;font-weight:700;letter-spacing:-.012em;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--hairline);flex-wrap:wrap}
+  .row:first-of-type{border-top:0;padding-top:2px}
+  .row:last-child{padding-bottom:2px}
+  .row-label{font-size:13.5px;font-weight:550;letter-spacing:-.008em}
+  .row-desc{font-size:12px;color:var(--ink-2);margin-top:3px}
+  .segmented{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--panel-2);padding:2px}
+  .segmented label{position:relative;font-size:12.5px;padding:6px 14px;cursor:pointer;color:var(--ink-2);border-radius:999px;font-weight:550}
+  .segmented input{position:absolute;opacity:0;pointer-events:none}
+  .segmented label:has(input:checked){background:var(--panel);color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .segmented label:hover:not(:has(input:checked)){color:var(--ink)}
+  .path{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:12px;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--hairline);border-radius:9px;padding:7px 10px;overflow-wrap:anywhere}
+  .about-line{font-size:12.5px;color:var(--ink-2)}
+
+  /* 弹窗 */
+  dialog{border:1px solid var(--hairline);border-radius:22px;padding:0;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 28px));box-shadow:var(--shadow-pop)}
+  dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 0}
+  .dialog-title{font-size:18px;font-weight:700;letter-spacing:-.018em}
+  .dialog-sub{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+  .icon-btn{width:32px;height:32px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);flex:none}
+  .icon-btn:hover{background:var(--panel-2);color:var(--ink)}
+  .icon-btn svg{width:16px;height:16px}
+  .dialog-body{padding:18px 24px 4px;display:flex;flex-direction:column;gap:14px;max-height:min(62vh,520px);overflow:auto}
+  .dialog-foot{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:18px 24px 20px;border-top:1px solid var(--hairline);margin-top:16px;flex-wrap:wrap}
+  .dialog-foot .spacer{margin-right:auto;font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;gap:7px}
+  .file{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:var(--radius-sm);background:var(--panel-2);border:1px solid var(--hairline);min-width:0}
+  .file-icon{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;flex:none}
+  .file-icon svg{width:18px;height:18px}
+  .file-name{font-size:13.5px;font-weight:650;overflow-wrap:anywhere;letter-spacing:-.008em}
+  .file-meta{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+  .status-line{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2)}
+  .spinner{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .course-summary{border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:15px 16px;background:var(--panel-2);display:flex;flex-direction:column;gap:5px}
+  .course-summary h3{font-size:14.5px;font-weight:650;letter-spacing:-.01em}
+  .course-summary p{font-size:12.5px;color:var(--ink-2)}
+  .permission{border:1px solid rgba(215,58,73,.22);background:var(--danger-soft);border-radius:var(--radius-sm);padding:15px 16px;display:flex;flex-direction:column;gap:8px}
+  .permission h3{font-size:13.5px;font-weight:650;color:var(--danger);display:flex;align-items:center;gap:7px}
+  .permission h3 svg{width:16px;height:16px}
+  .permission p{font-size:12.5px;color:var(--ink-2)}
+  .permission ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .field input,.field textarea{width:100%;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);padding:10px 13px;font:inherit;font-size:13.5px;color:var(--ink)}
+  .field textarea{resize:vertical;min-height:68px}
+  .field input:hover,.field textarea:hover{border-color:var(--ink-3)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+  .field-error{font-size:12px;color:var(--danger);min-height:18px}
+
+  /* 打开过渡 */
+  .opening{position:fixed;inset:0;z-index:40;background:rgba(245,245,247,.8);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);display:flex;align-items:center;justify-content:center;padding:24px}
+  :root[data-theme="dark"] .opening{background:rgba(28,28,30,.8)}
+  .opening[hidden]{display:none}
+  .opening-panel{width:min(440px,100%);background:var(--panel);border:1px solid var(--hairline);border-radius:22px;padding:28px;box-shadow:var(--shadow-pop);display:flex;flex-direction:column;gap:18px}
+  .opening-kicker{font-size:11px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;font-weight:600}
+  .opening-title{font-size:19px;font-weight:700;letter-spacing:-.018em}
+  .opening-steps{display:flex;flex-direction:column;gap:11px;font-size:13px;color:var(--ink-2)}
+  .opening-step{display:flex;align-items:center;gap:10px}
+  .opening-step .tick{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;flex:none;color:var(--ink-3)}
+  .opening-step[data-done="true"] .tick{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+  .opening-step .tick svg{width:10px;height:10px}
+  .opening-actions{display:flex;justify-content:flex-end;gap:9px}
+
+  /* 轻提示 */
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:60;background:rgba(29,29,31,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:550;box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .toast[data-show="true"]{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--hairline);flex-wrap:wrap;background:rgba(255,255,255,.85);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8)}
+    :root[data-theme="dark"] .sidebar{background:rgba(36,36,38,.85)}
+    .brand{padding:0}
+    .brand-sub{display:none}
+    .brand-mark{width:32px;height:32px;border-radius:10px}
+    .nav{flex-direction:row;gap:2px;flex:1 1 auto;flex-wrap:wrap}
+    .nav button{padding:7px 12px;width:auto;font-size:13px}
+    .sidebar-foot{display:none}
+    .topbar{padding:20px 20px 10px;gap:12px;align-items:flex-start}
+    .page-title{font-size:22px}
+    .page-sub{font-size:13px}
+    .content{padding:18px 20px 44px}
+    .ways{grid-template-columns:1fr}
+    .empty{padding:26px 22px}
+    .recent-card{grid-template-columns:1fr;gap:18px;padding:18px}
+    .cover{min-height:96px}
+    .grid{grid-template-columns:1fr}
+    .view{gap:24px}
+    .dialog-head{padding:20px 20px 0}
+    .dialog-body{padding:16px 20px 4px}
+    .dialog-foot{padding:16px 20px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="app">
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v14.5A2.5 2.5 0 0 1 16.5 21H6.5A2.5 2.5 0 0 1 4 18.5Z"/>
+          <path d="M8 8h7M8 12h5"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">手把手</span>
+        <span class="brand-sub">本地工作台</span>
+      </span>
+    </div>
+    <nav class="nav" aria-label="页面">
+      <button type="button" id="nav-home" data-view="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19Z"/><path d="M9.5 20v-5h5v5"/></svg>
+        首页
+      </button>
+      <button type="button" id="nav-library" data-view="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2Z"/><path d="M5 18h13"/><path d="M9 8h6"/></svg>
+        课程库
+      </button>
+      <button type="button" id="nav-settings" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l2-1.2-2-3.4-2.1 1a8 8 0 0 0-2.6-1.5L14.4 3h-4.8L9.3 4.4a8 8 0 0 0-2.6 1.5l-2.1-1-2 3.4 2 1.2a7.8 7.8 0 0 0 0 3l-2 1.2 2 3.4 2.1-1a8 8 0 0 0 2.6 1.5L9.6 21h4.8l.3-1.4a8 8 0 0 0 2.6-1.5l2.1 1 2-3.4Z"/></svg>
+        设置
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="storage"><span class="dot" aria-hidden="true"></span>本地存储 · 已就绪</div>
+      <p class="local-note">课程与学习记录只保存在这台电脑。<br>不需要账号，也不会自动上传。</p>
+      <span class="version">版本 1.0.0 · Windows</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="page-head">
+        <h1 class="page-title" id="page-title">你的本地工作台</h1>
+        <p class="page-sub" id="page-sub">课程、任务与进度都保存在这台电脑上。</p>
+      </div>
+      <div class="actions" id="page-actions">
+        <button type="button" class="btn" id="import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg>
+          导入课程包
+        </button>
+        <button type="button" class="btn btn-primary" id="create">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          新建课程
+        </button>
+        <span class="ai-wrap">
+          <button type="button" class="btn" id="ai" disabled aria-describedby="ai-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4L4.5 10.8 10.2 9Z"/><path d="M18.5 16.5 19.2 19l2.3.8-2.3.8-.7 2.4"/></svg>
+            用 AI 生成课程
+          </button>
+          <span class="ai-hint" id="ai-note">未配置 AI 服务</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 首页 -->
+      <section class="view" id="view-home" aria-labelledby="page-title">
+        <div class="notice" id="denied" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
+          <div>
+            <strong>导入已取消。</strong>你拒绝了这门课程的权限请求，课程内容没有被读取，也没有执行任何操作。
+            <button type="button" class="link-btn" id="retry-import">重新导入</button>
+          </div>
+        </div>
+
+        <div class="empty" id="empty">
+          <h2>从一门课开始</h2>
+          <p>导入作者分享的课程包，或自己动手创建一门课。课程、练习和进度都保存在本机，不需要注册。</p>
+          <div class="ways">
+            <button type="button" class="way" id="start-import">
+              <span class="way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m8 7.5 4-3.5 4 3.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></svg></span>
+              <span class="way-title">导入课程包</span>
+              <span class="way-desc">接收 .hbcourse 课程包。导入前会检查完整性，并先询问课程需要的权限。</span>
+            </button>
+            <button type="button" class="way" id="start-create">
+              <span class="way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h9.5L19 10v8.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5Z"/><path d="M14 5.5V10h4.5"/><path d="M8.5 14.5h6"/></svg></span>
+              <span class="way-title">手动创建</span>
+              <span class="way-desc">从章节、任务和通关条件开始写。写完可以先试学，再分享给其他人。</span>
+            </button>
+            <div class="way" aria-disabled="true">
+              <span class="way-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4L4.5 10.8 10.2 9Z"/></svg></span>
+              <span class="way-title">AI 生成课程</span>
+              <span class="way-desc">说出想学什么，由 AI 先给大纲再生成课程。</span>
+              <span class="way-note">需要先在设置中配置 AI 服务</span>
+            </div>
+          </div>
+        </div>
+
+        <section id="recent" hidden aria-labelledby="recent-title">
+          <div class="section-head">
+            <h2 class="section-title" id="recent-title">最近学习</h2>
+            <span class="section-meta" id="recent-time">尚未开始</span>
+          </div>
+          <div class="recent-card">
+            <div class="cover" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+              <span class="cover-tag">Agent 开发入门</span>
+            </div>
+            <div class="recent-body">
+              <div>
+                <h3 class="recent-title">Agent 开发入门</h3>
+                <div class="recent-meta">
+                  <span>8 章 · 32 个任务</span>
+                  <span>作者：陈默</span>
+                  <span class="recent-position">尚未开始 · 建议从第 0 节「环境准备」开始</span>
+                </div>
+              </div>
+              <div class="recent-actions">
+                <button type="button" class="btn btn-primary" id="continue">开始学习</button>
+                <div class="progress" aria-hidden="true"><span class="bar"><i></i></span><span>0 / 32 个任务</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="courses" hidden aria-labelledby="courses-title">
+          <div class="section-head">
+            <h2 class="section-title" id="courses-title">我的课程</h2>
+            <button type="button" class="link-btn" id="view-all">查看全部课程</button>
+          </div>
+          <div class="grid" id="course-grid">
+            <article class="course" id="library-item-agent" hidden>
+              <div class="course-cover" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+              </div>
+              <div class="course-main">
+                <h3 class="course-title">Agent 开发入门</h3>
+                <div class="course-meta"><span>8 章 · 32 个任务</span><span class="badge">尚未开始</span></div>
+                <div class="course-foot">
+                  <span class="course-note">导入自本地课程包</span>
+                  <button type="button" class="btn btn-ghost course-action" data-open-course>开始学习</button>
+                </div>
+              </div>
+            </article>
+            <article class="course" id="draft-card" hidden>
+              <div class="course-cover draft" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h9.5L19 10v8.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5Z"/><path d="M14 5.5V10h4.5"/></svg>
+              </div>
+              <div class="course-main">
+                <h3 class="course-title" id="draft-title">我的第一门课</h3>
+                <div class="course-meta"><span>草稿 · 还没有章节</span><span class="badge draft">草稿</span></div>
+                <div class="course-foot">
+                  <span class="course-note">在课程创作工作台中继续编辑</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- 课程库 -->
+      <section class="view" id="view-library" hidden aria-labelledby="page-title">
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input type="search" id="search" placeholder="按名称查找课程" aria-label="按名称查找课程" autocomplete="off">
+          </label>
+          <div class="chips" role="group" aria-label="筛选课程">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="chip" data-filter="unstarted" aria-pressed="false">未开始</button>
+            <button type="button" class="chip" data-filter="draft" aria-pressed="false">草稿</button>
+          </div>
+        </div>
+        <div class="grid list-grid" id="library-grid">
+          <article class="course" id="library-item-agent-2" hidden>
+            <div class="course-cover" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+            </div>
+            <div class="course-main">
+              <h3 class="course-title">Agent 开发入门</h3>
+              <div class="course-meta"><span>8 章 · 32 个任务</span><span class="badge">尚未开始</span></div>
+              <div class="course-foot">
+                <span class="course-note">导入自本地课程包 · 3.2 MB</span>
+                <button type="button" class="btn btn-ghost course-action" data-open-course>开始学习</button>
+              </div>
+            </div>
+          </article>
+          <article class="course" id="draft-card-2" hidden>
+            <div class="course-cover draft" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h9.5L19 10v8.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5Z"/><path d="M14 5.5V10h4.5"/></svg>
+            </div>
+            <div class="course-main">
+              <h3 class="course-title" id="draft-title-2">我的第一门课</h3>
+              <div class="course-meta"><span>草稿 · 还没有章节</span><span class="badge draft">草稿</span></div>
+              <div class="course-foot"><span class="course-note">在课程创作工作台中继续编辑</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="list-empty" id="list-empty" hidden>没有找到符合条件的课程。换一个名称或筛选条件试试。</p>
+      </section>
+
+      <!-- 设置 -->
+      <section class="view" id="view-settings" hidden aria-labelledby="page-title">
+        <div class="settings">
+          <section class="card" aria-labelledby="set-local">
+            <h2 id="set-local">本地数据</h2>
+            <div class="row">
+              <div>
+                <div class="row-label">课程与学习记录</div>
+                <div class="row-desc">保存在这台电脑的应用数据目录，不需要登录。</div>
+              </div>
+              <span class="badge ok">仅本机</span>
+            </div>
+            <div class="row">
+              <div style="min-width:0">
+                <div class="row-label">存储位置</div>
+                <div class="path" id="storage-path">C:\Users\Public\HandByHand\data</div>
+              </div>
+              <button type="button" class="btn" id="open-folder">打开所在文件夹</button>
+            </div>
+            <div class="row">
+              <div>
+                <div class="row-label">占用的空间</div>
+                <div class="row-desc">当前有 1 门课程，包含课程内容与学习记录。</div>
+              </div>
+              <span class="section-meta">约 128 MB</span>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="set-study">
+            <h2 id="set-study">学习</h2>
+            <div class="row">
+              <div>
+                <div class="row-label">自动保存学习进度</div>
+                <div class="row-desc">每完成一个步骤都会写入本机记录，关闭应用后可以继续。</div>
+              </div>
+              <span class="badge ok">始终开启</span>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="set-look">
+            <h2 id="set-look">外观</h2>
+            <div class="row">
+              <div>
+                <div class="row-label">主题</div>
+                <div class="row-desc">深色主题适合夜间学习。</div>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="主题">
+                <label><input type="radio" name="theme" value="system" checked>跟随系统</label>
+                <label><input type="radio" name="theme" value="light">浅色</label>
+                <label><input type="radio" name="theme" value="dark">深色</label>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="set-about">
+            <h2 id="set-about">关于</h2>
+            <div class="row">
+              <div>
+                <div class="row-label">手把手 1.0.0</div>
+                <div class="row-desc">Windows 本地学习与课程创作。</div>
+              </div>
+              <span class="badge">本地优先</span>
+            </div>
+            <p class="about-line" style="margin-top:10px">课程、进度与实践成果都留在本机，分享课程包时需由你手动导出。</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 导入 -->
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <div class="dialog-head">
+    <div>
+      <h2 class="dialog-title" id="import-title">导入课程包</h2>
+      <p class="dialog-sub" id="import-sub">先检查课程完整性，再确认课程需要的权限。</p>
+    </div>
+    <button type="button" class="icon-btn" id="import-close" aria-label="关闭导入">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="file">
+      <span class="file-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h7.5L18 8v12.5H6Z"/><path d="M13.5 3.5V8H18"/></svg>
+      </span>
+      <div style="min-width:0">
+        <div class="file-name">Agent 开发入门.hbcourse</div>
+        <div class="file-meta">3.2 MB · 2026-12-18 导出</div>
+      </div>
+    </div>
+    <div class="status-line" id="import-running" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="import-running-text">正在校验课程包完整性…</span>
+    </div>
+    <div id="permission-block" hidden>
+      <div class="course-summary">
+        <h3>Agent 开发入门</h3>
+        <p>8 章 · 32 个任务 · 作者：陈默</p>
+        <p>从环境准备开始，在自己的电脑上完成一个可运行的 Agent 项目。</p>
+      </div>
+      <div class="permission" style="margin-top:12px">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.6 7 9.5 4.1-1.9 7-5.3 7-9.5V6Z"/><path d="M12 9v4M12 16.5h.01"/></svg>
+          这门课程需要以下权限
+        </h3>
+        <ul>
+          <li>读取你选择的工作文件夹，用来放置练习项目</li>
+          <li>在本机运行课程提供的检查命令</li>
+        </ul>
+        <p>只有你允许后，课程内容才会被执行；课程包本身不会自动运行任何东西。</p>
+      </div>
+    </div>
+  </div>
+  <div class="dialog-foot">
+    <span class="spacer" id="import-foot-note"></span>
+    <button type="button" class="btn" id="deny" hidden>拒绝</button>
+    <button type="button" class="btn btn-primary" id="accept-import" hidden>允许并导入</button>
+    <button type="button" class="btn btn-ghost" id="import-cancel">取消</button>
+  </div>
+</dialog>
+
+<!-- 新建 -->
+<dialog id="create-dialog" aria-labelledby="create-title">
+  <div class="dialog-head">
+    <div>
+      <h2 class="dialog-title" id="create-title">新建课程</h2>
+      <p class="dialog-sub">先写下名称和一句目标，章节和任务稍后在创作工作台里补充。</p>
+    </div>
+    <button type="button" class="icon-btn" id="create-close" aria-label="关闭新建">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dialog-body">
+    <div class="field">
+      <label for="course-title">课程名称</label>
+      <input type="text" id="course-title" maxlength="60" placeholder="例如：第一次写 Agent" autocomplete="off">
+      <div class="field-error" id="course-title-error" role="alert"></div>
+    </div>
+    <div class="field">
+      <label for="course-desc">一句话目标（可选）</label>
+      <textarea id="course-desc" maxlength="160" placeholder="学完后能独立完成什么？"></textarea>
+    </div>
+    <p class="about-line">创建后会先保存为草稿，课程不会出现在最近学习里，直到你开始试学。</p>
+  </div>
+  <div class="dialog-foot">
+    <button type="button" class="btn" id="create-cancel">取消</button>
+    <button type="button" class="btn btn-primary" id="confirm-create">创建课程</button>
+  </div>
+</dialog>
+
+<!-- 打开学习 -->
+<div class="opening" id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" hidden>
+  <div class="opening-panel">
+    <div>
+      <div class="opening-kicker">本地学习</div>
+      <h2 class="opening-title" id="opening-title">正在打开「Agent 开发入门」</h2>
+    </div>
+    <div class="opening-steps" aria-live="polite">
+      <div class="opening-step" id="opening-step-1" data-done="false">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        读取课程结构
+      </div>
+      <div class="opening-step" id="opening-step-2" data-done="false">
+        <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        恢复上次学习位置
+      </div>
+    </div>
+    <p class="about-line" id="opening-note">第一次打开需要准备课程内容，通常只需要几秒。</p>
+    <div class="opening-actions">
+      <button type="button" class="btn" id="opening-cancel">取消</button>
+      <button type="button" class="btn btn-primary" id="opening-go">进入学习工作台</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-show="false"></div>
+
+<script>
+(function(){
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var hasCourse = false;
+  var hasDraft = false;
+  var currentView = 'home';
+  var currentFilter = 'all';
+
+  var titles = {
+    home: ['你的本地工作台', '课程、任务与进度都保存在这台电脑上。'],
+    library: ['课程库', '按名称找到自己的课程，从这里开始或继续学习。'],
+    settings: ['设置', '本地数据、学习记录和外观。']
+  };
+
+  function showToast(text){
+    var el = $('#toast');
+    el.textContent = text;
+    el.dataset.show = 'true';
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(function(){ el.dataset.show = 'false'; }, 2600);
+  }
+
+  function setView(name){
+    currentView = name;
+    ['home','library','settings'].forEach(function(key){
+      var view = document.getElementById('view-' + key);
+      if(view) view.hidden = key !== name;
+    });
+    document.querySelectorAll('.nav button[data-view]').forEach(function(btn){
+      if(btn.dataset.view === name) btn.setAttribute('aria-current','page');
+      else btn.removeAttribute('aria-current');
+    });
+    var t = titles[name] || titles.home;
+    $('#page-title').textContent = t[0];
+    $('#page-sub').textContent = t[1];
+    $('#page-actions').hidden = name === 'settings';
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll('.nav button[data-view]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setView(btn.dataset.view); });
+  });
+
+  function refreshLibrary(){
+    var items = document.querySelectorAll('#library-grid .course');
+    var visible = 0;
+    items.forEach(function(item){
+      if(item.hidden) return;
+      var title = $('.course-title', item).textContent.toLowerCase();
+      var q = ($('#search').value || '').trim().toLowerCase();
+      var isDraft = !!item.querySelector('.badge.draft');
+      var statusOk = currentFilter === 'all' || (currentFilter === 'draft' && isDraft) || (currentFilter === 'unstarted' && !isDraft);
+      var textOk = !q || title.indexOf(q) >= 0;
+      item.style.display = statusOk && textOk ? '' : 'none';
+      if(statusOk && textOk) visible++;
+    });
+    $('#list-empty').hidden = visible > 0;
+  }
+
+  $('#search').addEventListener('input', refreshLibrary);
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll('.chip').forEach(function(other){
+        other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+      });
+      refreshLibrary();
+    });
+  });
+
+  var importDialog = $('#import-dialog');
+  var createDialog = $('#create-dialog');
+
+  function resetImport(){
+    $('#import-running').hidden = false;
+    $('#import-running-text').textContent = '正在校验课程包完整性…';
+    $('#permission-block').hidden = true;
+    $('#deny').hidden = true;
+    $('#accept-import').hidden = true;
+    $('#import-foot-note').textContent = '';
+    $('#import-sub').textContent = '先检查课程完整性，再确认课程需要的权限。';
+  }
+
+  function openImport(){
+    setView(currentView === 'settings' ? 'home' : currentView);
+    resetImport();
+    importDialog.showModal();
+    clearTimeout(openImport.t);
+    openImport.t = setTimeout(function(){
+      $('#import-running').hidden = true;
+      $('#permission-block').hidden = false;
+      $('#deny').hidden = false;
+      $('#accept-import').hidden = false;
+      $('#accept-import').focus();
+    }, 700);
+  }
+
+  $('#import').addEventListener('click', openImport);
+  $('#start-import').addEventListener('click', openImport);
+  $('#retry-import').addEventListener('click', function(){
+    $('#denied').hidden = true;
+    openImport();
+  });
+  $('#import-close').addEventListener('click', function(){ importDialog.close(); });
+  $('#import-cancel').addEventListener('click', function(){ importDialog.close(); });
+
+  $('#deny').addEventListener('click', function(){
+    importDialog.close();
+    $('#denied').hidden = false;
+    $('#denied').scrollIntoView({block:'nearest'});
+    setTimeout(function(){ $('#retry-import').focus(); }, 30);
+  });
+
+  $('#accept-import').addEventListener('click', function(){
+    $('#permission-block').hidden = true;
+    $('#deny').hidden = true;
+    $('#accept-import').hidden = true;
+    $('#import-running').hidden = false;
+    $('#import-running-text').textContent = '正在导入课程内容…';
+    $('#import-foot-note').textContent = '课程只写入本机';
+    clearTimeout($('#accept-import').t);
+    $('#accept-import').t = setTimeout(function(){
+      importDialog.close();
+      hasCourse = true;
+      $('#empty').hidden = true;
+      $('#denied').hidden = true;
+      $('#recent').hidden = false;
+      $('#recent-time').textContent = '刚刚导入';
+      $('#courses').hidden = false;
+      $('#library-item-agent').hidden = false;
+      $('#library-item-agent-2').hidden = false;
+      refreshLibrary();
+      showToast('已导入《Agent 开发入门》');
+    }, 600);
+  });
+
+  $('#create').addEventListener('click', openCreate);
+  $('#start-create').addEventListener('click', openCreate);
+  function openCreate(){
+    setView(currentView === 'settings' ? 'home' : currentView);
+    $('#course-title').value = '';
+    $('#course-desc').value = '';
+    $('#course-title-error').textContent = '';
+    createDialog.showModal();
+    setTimeout(function(){ $('#course-title').focus(); }, 30);
+  }
+  $('#create-close').addEventListener('click', function(){ createDialog.close(); });
+  $('#create-cancel').addEventListener('click', function(){ createDialog.close(); });
+
+  $('#confirm-create').addEventListener('click', function(){
+    var title = $('#course-title').value.trim();
+    if(!title){
+      $('#course-title-error').textContent = '先给课程起一个名字，至少 1 个字。';
+      $('#course-title').focus();
+      return;
+    }
+    $('#course-title-error').textContent = '';
+    createDialog.close();
+    hasDraft = true;
+    $('#empty').hidden = true;
+    $('#courses').hidden = false;
+    $('#draft-card').hidden = false;
+    $('#draft-card-2').hidden = false;
+    $('#draft-title').textContent = title;
+    $('#draft-title-2').textContent = title;
+    refreshLibrary();
+    showToast('已创建草稿《' + title + '》');
+  });
+
+  function openCourse(){
+    if(!hasCourse){
+      openImport();
+      return;
+    }
+    $('#opening').hidden = false;
+    $('#opening').dataset.course = 'Agent 开发入门';
+    $('#opening-step-1').dataset.done = 'false';
+    $('#opening-step-2').dataset.done = 'false';
+    $('#opening-note').textContent = '第一次打开需要准备课程内容，通常只需要几秒。';
+    $('#opening-go').hidden = true;
+    setTimeout(function(){ $('#opening-step-1').dataset.done = 'true'; }, 380);
+    setTimeout(function(){ $('#opening-step-2').dataset.done = 'true'; }, 760);
+    setTimeout(function(){
+      $('#opening-note').textContent = '课程已准备好，正在进入学习工作台…';
+      $('#opening-go').hidden = false;
+      $('#opening-go').focus();
+    }, 1200);
+  }
+
+  $('#continue').addEventListener('click', openCourse);
+  document.querySelectorAll('[data-open-course]').forEach(function(btn){
+    btn.addEventListener('click', openCourse);
+  });
+  $('#opening-cancel').addEventListener('click', function(){ $('#opening').hidden = true; });
+  $('#opening-go').addEventListener('click', function(){
+    $('#opening').hidden = true;
+    showToast('课程已打开');
+  });
+
+  $('#view-all').addEventListener('click', function(){ setView('library'); refreshLibrary(); });
+
+  $('#open-folder').addEventListener('click', function(){
+    showToast('已打开本地数据文件夹');
+  });
+
+  var stored = null;
+  try { stored = localStorage.getItem('handbyhand-theme'); } catch(e) {}
+  var savedTheme = stored;
+  document.querySelectorAll('input[name="theme"]').forEach(function(input){
+    if(savedTheme && input.value === savedTheme) input.checked = true;
+    input.addEventListener('change', function(){
+      if(!input.checked) return;
+      applyTheme(input.value);
+      try { localStorage.setItem('handbyhand-theme', input.value); } catch(e) {}
+    });
+  });
+  function applyTheme(value){
+    if(value === 'system'){
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      return;
+    }
+    document.documentElement.dataset.theme = value;
+  }
+  if(savedTheme) applyTheme(savedTheme);
+
+  importDialog.addEventListener('close', function(){ clearTimeout(openImport.t); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !$('#opening').hidden){
+      $('#opening').hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

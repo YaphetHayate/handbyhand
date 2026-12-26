@@ -1,0 +1,42 @@
+{
+  "rdd-pm": {
+    "provider": "glm",
+    "model": "glm-5.4"
+  },
+  "rdd-cto": {
+    "provider": "glm",
+    "model": "glm-5.4"
+  },
+  "rdd-planner": {
+    "provider": "glm",
+    "model": "glm-5.4"
+  },
+  "rdd-ux": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-dev": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-qa": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-eval": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-pse": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-auditor": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "rdd-explore-worker": {
+    "provider": "tencent-maas",
+    "model": "deepseek-v4.1-flash-1017"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "reviewed_at": "2026-12-26T12:57:44Z",
+  "reviewer": "auditor-delegated",
+  "production": {
+    "mode": "subagent",
+    "template": "rdd-engine/references/review-input-template.md"
+  },
+  "stage": "S1",
+  "design_digest": "9B8B571FBD994219048FEBC757DD7455E95C3D2BD3111D28F0DCDBECD339637C",
+  "docs": [
+    {
+      "doc": "design/desktop-cto.md",
+      "verdict": "pass",
+      "findings": [
+        {
+          "severity": "advisory",
+          "dimension": "internal_consistency",
+          "item": "占位页 `pages/study/StudyPage.tsx` 与 `pages/author/AuthorPage.tsx` 在变更地图与自检表登记，但 Step 1–7 无任何一步的「依赖和位置」列出这两个文件：Step 4 动作只写「占位页 StudyPage、AuthorPage 挂上路由」而其新增清单不含它们，Step 5 亦不含。Step 4 验证却要求「依次访问 `/study/任意`、`/author/new` 均渲染」，DEV 按步骤执行时两文件的创建时机无归属。",
+          "suggestion": "在 Step 4 新增清单补列 `pages/study/StudyPage.tsx`、`pages/author/AuthorPage.tsx`（与 `PagePlaceholder.tsx` 同步创建、复用其壳），或明确归入 Step 5 并把 Step 4 验证中的两条路由检查移到该步。"
+        },
+        {
+          "severity": "advisory",
+          "dimension": "internal_consistency",
+          "item": "两处契约文字与代码片段 / 验证判据不一致：① `ipc.ts` 片段写 `const appMap = appHandlers(ctx)` 未传仓储，而「架构与模块边界」称 `app.bootstrap` 聚合数据「通过 `ipc.ts` 注入 `LibraryRepository` 与 `RecentRepository` 实例」、Step 3 称「`app.bootstrap` 接收注入的 LibraryRepository、RecentRepository」，按片段照抄则 `appHandlers` 拿不到仓储或需在 `app.ts` 内自建第二份；② `BootstrapError` 接口只有 code / message / dataDir / cause，Step 2 验证却以「日志出现 `bootstrapError.stage='integrity'`」为判据，动作段写的是阶段标记写入 message。",
+          "suggestion": "① 统一为 `appHandlers(ctx, { library, recent })`（在 `ipc.ts` 先创建两仓储再同时分发给 appMap 与 dbMap，避免两处各建实例）并同步架构段与 Step 3 文字；② `BootstrapError` 增 `stage: 'mkdir' | 'open' | 'integrity' | 'migrate'` 字段，或把 Step 2 验证改为按 message 含阶段词判定。"
+        },
+        {
+          "severity": "advisory",
+          "dimension": "change_map",
+          "item": "UX §2 登记「轻提示」「内联提示」为新增组件，CTO Step 4（ErrorView「打开目录」成功轻提示 / 失败内联提示）与 Step 6（SettingsPage 同款）均要求该 UI，UX §3.3 还给出轻提示 180ms / 2.6s 时序，但变更地图 56 个文件中无 Toast / InlineNotice 承载文件，`global.css` 行只写「最小 reset 与 token」。DEV 新建文件将脱离地图计数。机械缓存本身干净：56/56、parsed 一致、无 `DESIGN_MAP_INVALID`、无 citation deviation。",
+          "suggestion": "补列 `apps/desktop/src/renderer/src/components/Toast.tsx`（或 `InlineNotice.tsx`）并重出计数行 57；若决定内联在 ErrorView / SettingsPage 内实现，在这两行备注「含轻提示 / 内联提示实现」。"
+        },
+        {
+          "severity": "advisory",
+          "dimension": "completeness",
+          "item": "`useBootstrap` 的状态共享形态未写明：变更地图行写「启动时调用 `app.bootstrap()`」，流程图 HomePage / LibraryPage 各自指向 useBootstrap，Step 4 写 `App.tsx` 顶层调用，自检表又称「同一 useBootstrap 状态」，`AppShell` 还需读 `appInfo`。若按普通 hook 每处调用，启动会多次触发 `app.bootstrap()` 且各持独立副本，`refresh()` 无法跨页面同步。S1 无 UI 写操作故不致命，但 #3 `library.register` / #4 `recent.record` / `library.remove` 接入后必须触发刷新，当前未列触发点。",
+          "suggestion": "写明 `useBootstrap` 为 Context 单例（`App.tsx` Provider，页面与 AppShell 经 useContext 读取），并在衔接表列出 `refresh()` 触发点（#3 入库成功、#4 record、`library.remove` 后），作为 #3/#4 接入义务。"
+        },
+        {
+          "severity": "advisory",
+          "dimension": "completeness",
+          "item": "上一轮 blocking C1 的修复核心（`toIpcError()` 五行映射、`rejectAll(DB_CHANNELS)`、`bootstrapApp()` 永不 reject）仅靠 V7 / V10 手工 DevTools 验证；变更地图 5 个测试文件未覆盖 `errors.ts` / `ipc.ts` / `bootstrap.ts`，风险 13「拒绝器与真实 handler 频道集合漂移」没有自动化回归预期，后续任务新增频道时只能靠人工复跑 V10。",
+          "suggestion": "补列 `src/shared/errors.test.ts`（验证意图：映射表逐行成立，含 SQLITE_ 前缀 / errno 归 STORAGE_ERROR、ZodError 归 VALIDATION_FAILED）与 `src/main/bootstrap.test.ts` 一条降级分支用例（损坏文件 → `{db:null, bootstrapError}` 且不 reject）；V10 保留作端到端复核。"
+        }
+      ]
+    },
+    {
+      "doc": "design/desktop-ux.md",
+      "verdict": "pass",
+      "findings": [
+        {
+          "severity": "advisory",
+          "dimension": "internal_consistency",
+          "item": "附件正文 8 处写工作区 `handbyhand-v2` / 分支 `home-fix3` / 返工稿 `direction-rework1` / 效果试看 `handbyhand-v2/home-fix3/preview.html`（§1 产物索引、基底声明、§7 决策记录、视觉稿参考、自检报告），但 `design/ux-plan.json` 与 `design/base_merge_receipt.json` 均为 `workspace: handbyhand-v3`，实际发布分支为 `handbyhand-v3/home-fix4`（drafts/direction-rework2）。经核两代返工稿逐行一致（diff 为空）、final.html 哈希与汇编一致，视觉无影响，但审计链路指向上一代工作区，「起稿核对按分支 preview 回放」的结论无法从所引路径复现。",
+          "suggestion": "把 §1 产物索引 / 基底声明 / §7「设计审查 S1 返工」行 / 视觉稿参考 / 自检「基底合规」行的工作区与分支改为 `handbyhand-v3` / `home-fix4` / `direction-rework2`，或在基底声明加一行「v2 → v3 仅重新发布，内容未变」。"
+        },
+        {
+          "severity": "advisory",
+          "dimension": "completeness",
+          "item": "课程卡状态徽标只定义「尚未开始」一态（§4 文案口径、§6「未开始有文字徽标」）；课程有学习记录时该徽标的文案与是否显示未定义，而 D12 判定表与 §3.2 规定此时课程卡显示「继续学习」。final.html 课程卡以「尚未开始」徽标配「开始学习」按钮，DEV 在 #4 写入记录后无文案可依。",
+          "suggestion": "§4 补一行「有学习记录 → 徽标文案（或隐藏）」的规则，或声明 S1 仅渲染「尚未开始」态、有记录态随 #4 接入时补定并写入 §1 跨任务入口约定表的 #4 行。"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cross_design": [
+      {
+        "severity": "advisory",
+        "item": "导入 / 新建 / 打开过渡的 S1 交付深度两稿仍不一致。CTO 第 2 版以「与 UX 目标态的衔接」表规定 S1 `ImportDialog` 固定 `status:'unavailable'`（「导入功能由 #3 交付」+ 关闭）、`/author/new` 仅占位、`OpenCourseTransition` 立即完成（决策 17 替代 `?import=1`）；UX 附件「已知缺口」仍写「CTO 的 S1 计划为 `?import=1` 占位，DEV #1 可按目标态建 UI 外壳」，引用的是已被替代的 CTO 第 1 版状态；`design/dev-handoff.md`（DEV 直读）#1 的验收含「拒绝授权时导入不执行并说明原因；导入成功后课程进入课程库并显示开始学习」，状态列 denied / imported / created / opening；冻结 ux-plan 测试 `permission` / `create` / `recent` 在 CTO S1 形态下无法走通。架构约定「尚未交付的入口在早期验收仅检查可辨识性」与 QA TC-003 站 CTO 一侧，CTO 衔接表已给出唯一 S1 答案，故不判实现互斥；但 DEV 直读的两份文档对同一组件给出不同 S1 深度。",
+        "suggestion": "UX 修订已知缺口该条（删 `?import=1`，改引 CTO 衔接表），并在附件 §1 与 dev-handoff 标注各状态的 S1 取舍（S1 = empty + 入口可辨识；denied / imported 归 #3，created 归 #8，opening 归 #4）；PM 确认后在交接中注明 ux-plan 三条测试的 S1 口径仅作目标态参考、不作 DEV 验收门。",
+        "involved_docs": ["design/desktop-cto.md", "design/desktop-ux.md"]
+      },
+      {
+        "severity": "advisory",
+        "item": "final.html 卡片元素与 CTO 数据契约不对应：最近学习卡示例含章节序号「第 2 章」与进度条「已完成 13 / 32 个任务」（42%），UX §4 写位置「来自 recent.taskTitle / 章节」，但 CTO `RecentLearning` 仅 courseId / taskId / taskTitle / studiedAt，无章节与进度字段，V3 明确「进度字段不出现在卡片」；课程卡「尚未开始」徽标 UX §4 有文案，CTO `CourseListItem` 只列标题 / 摘要 / 章节数 / 主操作，`LibraryEntry` 无状态字段。S1 最近卡为隐藏态、无记录时徽标可由 `hasLearningRecord` 推出，故不阻断；#4 接入时两张卡的字段将成为契约缺口。",
+        "suggestion": "CTO 在 `RecentLearningCard` / `CourseListItem` 行写明 S1 渲染字段清单（以契约为准，不含章节与进度）；若产品需要章节 / 进度，登记为 #4 对 `RecentLearning` 的扩展点而非由 DEV 自行补字段；UX §4 徽标行补「有记录」态规则。",
+        "involved_docs": ["design/desktop-cto.md", "design/desktop-ux.md"]
+      }
+    ],
+    "implementation_advice": "【必须串行】CTO Step 1 工程骨架 → Step 2 数据层与启动序列 → Step 3 IPC / 仓储 / preload → Step 4 导航母版、路由与启动门：Step 3 的 `satisfies DesktopApi` 依赖 Step 2 的 schema 与 AppContext；Step 4 的 ErrorView 分支依赖 Step 2/3 的降级路径（`app.bootstrap` error payload、`app.openDataDir`、`app.quit`）。StudyPage / AuthorPage 两个占位文件未归入任何步骤（见 CTO-1），建议随 Step 4 的 PagePlaceholder 一并创建，否则 Step 4 验证「依次访问 /study/任意、/author/new」无法执行。【可并行】Step 5 首页 / 课程库 / 最近学习 / 导入壳 与 Step 6 设置页互不依赖（均只依赖 Step 4），可由两名 DEV 并行；Step 5 内先写 `course-primary-action.ts` 纯函数与其测试再写 HomePage（V9 依赖 D12 判定表）。UX 视觉 token 在 Step 4 随 `global.css` 落地，组件样式在 Step 5/6 填充；`final.html` 为唯一交互入口，但卡片字段以 CTO 契约为准（见 X2）。【最后】Step 7 打包须在 Step 1–6 全部验证后执行，V1 / V4 / V7 需在真实安装包上跑。【开工前】本稿无 blocking，可直接进入 IMPL；CTO-2（`appHandlers` 签名、`BootstrapError.stage`）建议 DEV 在 Step 2/3 开工前由 CTO 一句话定稿，避免按代码片段照抄后再返工。【共享文件归属】`src/shared/{schemas,channels,api,errors}.ts`、`routes.ts`、`App.tsx`、`electron-builder.yml`、根 `package.json` 由 #1 首建，后续任务（#2 追加 settings/ai 段与 `setFeature('ai')`、#3 注入 `ImportBackend` 并调 `library.register/remove`、#4 替换 `useLearningRecordLookup` 并以 `studyPath()` 为唯一入口构造器接 `OpenCourseTransition` 步骤、#8 新增 drafts 表与 LibraryPage 草稿区）须在自己的变更地图以 [修改] 声明；`migrations/v1.ts` 冻结，后续只追加 v2/v3。S1 内仅任务 #1，全局 56 文件跨任务重叠 0，不构成批次依赖。本建议不改变调度，批次由 PM 在 submit 时另传。"
+  }
+}

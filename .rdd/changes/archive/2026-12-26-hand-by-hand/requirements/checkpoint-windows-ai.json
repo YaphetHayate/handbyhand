@@ -1,0 +1,1 @@
+{"role":"PM","checkpoint":"首版模型服务与操作系统","background":"用户针对 AI 服务与桌面系统两题回答：1.A 2.A。","options":["用户自配模型服务","平台统一提供","两者都支持","复用已有 AI 工具","Windows 优先","Windows 和 macOS","Windows、macOS 和 Linux"],"decision":"第一版用户自行配置模型服务的 API 地址、API Key 和模型名称（确认 R19）；Windows 优先，其他操作系统后续扩展。","reason":"用户明确选择两个 A，未就其余补充建议表态。"}

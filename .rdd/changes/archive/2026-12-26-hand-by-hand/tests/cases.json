@@ -1,0 +1,230 @@
+{
+  "archive": "2026-12-26-hand-by-hand",
+  "feature": "desktop-workbench",
+  "changes": [
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-001",
+      "op": "added",
+      "title": "全新安装无账号启动直接进入首页",
+      "acceptance": "AC-1.1",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-002",
+      "op": "added",
+      "title": "首页课程库设置三处可辨识且返回行为一致",
+      "acceptance": "AC-1.1",
+      "priority": "P1",
+      "revisionNote": "手工项转自动：改为断言导航文案与 aria-current 高亮（原依赖人工判读可辨识性）"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-003",
+      "op": "added",
+      "title": "空课程库同时给出导入与创建入口",
+      "acceptance": "AC-1.1",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-004",
+      "op": "added",
+      "title": "无记录时首页不虚构课程与进度",
+      "acceptance": "AC-1.1",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-005",
+      "op": "added",
+      "title": "未配置 AI 服务时三处仍可达且不阻塞无关入口",
+      "acceptance": "AC-1.1",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-006",
+      "op": "added",
+      "title": "断网状态下启动与三处导航不受影响",
+      "acceptance": "AC-1.1",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-007",
+      "op": "added",
+      "title": "设置页说明数据仅本机且不提供账号登录入口",
+      "acceptance": "AC-1.1",
+      "priority": "P2",
+      "revisionNote": "按 #2 边界重定范围：设置页当前无 AI 接入段，改为断言「数据仅本机、无需登录、无登录/注册入口」"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-010",
+      "op": "added",
+      "title": "课程入库后按名称在课程库列出并可打开",
+      "acceptance": "AC-1.2",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-011",
+      "op": "added",
+      "title": "按名称打开的课程页属于该课程本身",
+      "acceptance": "AC-1.2",
+      "priority": "P0",
+      "revisionNote": "按 desktop.md 影响范围（任务位置及进度归 #4）修正：只断言课程页归属与不串课，不再要求 #1 提供按课程任务位置"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-012",
+      "op": "added",
+      "title": "两门课程分别学习后最近学习指向最后实际学习的一门",
+      "acceptance": "AC-1.2",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-013",
+      "op": "added",
+      "title": "最近学习不混用另一门课程的进度",
+      "acceptance": "AC-1.2",
+      "priority": "P0",
+      "revisionNote": "同上：断言最近学习不混用、打开课程不改写最近学习，去掉对课程 A 自身任务位置的越权要求"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-014",
+      "op": "added",
+      "title": "多次来回切换后最近学习等于最后一次实际学习",
+      "acceptance": "AC-1.2",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-015",
+      "op": "added",
+      "title": "课程名称含中文空格标点时原样显示并可按名称定位",
+      "acceptance": "AC-1.2",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-016",
+      "op": "added",
+      "title": "课程库按名称查找相似课程不串课",
+      "acceptance": "AC-1.2",
+      "priority": "P2",
+      "revisionNote": "补充课程库名称查找断言（关键字列出相似课程、完整名称只保留目标课程）"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-017",
+      "op": "added",
+      "title": "作者试学不改变最近学习指向",
+      "acceptance": "AC-1.2",
+      "priority": "P1",
+      "revisionNote": "改为人工项：试学入口归 #8，当前构建无可驱动行为，避免适配层空转变假通过"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-018",
+      "op": "added",
+      "title": "最近学习指向的课程被移除后不虚构记录",
+      "acceptance": "AC-1.2",
+      "priority": "P2"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-020",
+      "op": "added",
+      "title": "重启后已导入课程仍在课程库并可打开",
+      "acceptance": "AC-1.3",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-021",
+      "op": "added",
+      "title": "重启后继续学习返回重启前的任务",
+      "acceptance": "AC-1.3",
+      "priority": "P0"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-022",
+      "op": "added",
+      "title": "重启后打开课程不跳到其他课程且最近学习指向不变",
+      "acceptance": "AC-1.3",
+      "priority": "P0",
+      "revisionNote": "按 #4 归属修正：断言重启后两课程页面归属与最近学习不变，不要求 #1 保存按课程位置"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-023",
+      "op": "added",
+      "title": "异常终止后重新打开课程可用且进度不损坏",
+      "acceptance": "AC-1.3",
+      "priority": "P1"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-024",
+      "op": "added",
+      "title": "重启后未配置 AI 且断网仍可打开课程阅读且不写记录",
+      "acceptance": "AC-1.3",
+      "priority": "P1",
+      "revisionNote": "修正越权断言：改为验证断网+无 AI 可打开阅读且仅打开阅读不写最近学习（D12）"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-025",
+      "op": "added",
+      "title": "连续多次重启后最近学习指向保持稳定",
+      "acceptance": "AC-1.3",
+      "priority": "P2"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-019",
+      "op": "added",
+      "title": "课程库非空但无学习记录时不渲染最近学习",
+      "acceptance": "AC-1.2",
+      "priority": "P0",
+      "revisionNote": "D12 新增：课程库非空但无学习记录时不渲染最近学习、课程卡为「开始学习」"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-026",
+      "op": "added",
+      "title": "课程入库与新建课程入口不生成最近学习记录",
+      "acceptance": "AC-1.2",
+      "priority": "P1",
+      "revisionNote": "D12 新增：课程入库与新建课程入口不生成最近学习记录"
+    },
+    {
+      "feature": "desktop-workbench",
+      "id": "TC-027",
+      "op": "added",
+      "title": "集成验收切片：新装空库与设置后入库学习，重启仍可打开并接续最近学习",
+      "acceptance": "AC-1.3",
+      "priority": "P0",
+      "revisionNote": "S1 阶段集成验收新增：整条链路在同一 profile 内连续走完（场景1 无登录启动 + 场景5 重启后记录保留），覆盖 AC-1.1 起点与 AC-1.3 落点，补足单点用例各起新 profile 无法证明的衔接"
+    }
+  ],
+  "revisionBasis": "D12（planner：最近学习只反映 #4 真实正式学习记录；无记录时课程卡「开始学习」、最近区域空态或隐藏）+ requirements/desktop.md 影响范围「任务位置及进度归 #4」；弱化项均附需求依据，未按实现倒推。",
+  "revisedInVerify": [
+    "TC-002",
+    "TC-007",
+    "TC-011",
+    "TC-013",
+    "TC-016",
+    "TC-019",
+    "TC-022",
+    "TC-024",
+    "TC-026",
+    "TC-017"
+  ]
+}

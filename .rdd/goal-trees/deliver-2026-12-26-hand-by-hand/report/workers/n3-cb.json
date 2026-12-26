@@ -1,0 +1,27 @@
+{
+  "node_id": "n3",
+  "verdict": "done",
+  "confidence": 0.85,
+  "summary": "CTO 阶段完成：design/desktop-cto.md（48 文件全部新增，变更地图机读自检 48/48）+ design/desktop-cto-decisions.md（12 项决策、9 项 P2/P3 风险）。桌面壳经用户拍板为 Electron；React 19 + TypeScript、electron-vite、SQLite WAL（迁移框架 v1：library / recent_learning / settings 三表）、HashRouter、按域分组 DesktopApi 契约。已定义 #3 入库契约 library.register、#4 最近学习契约 recent.record（单指针 + 外键 + 失败不覆盖）、#4/#8 占位路由、features.ai 降级开关。验收 1/2/3 分别映射 V1–V4 验证路径，边界 V5、R26 V6、存储损坏 V7；无 P1 风险。",
+  "full_report": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md",
+  "citations": [
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 变更地图（48 行文件 + 计数行）" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 关键契约 1–7（LibraryEntry / RecentLearning / DesktopApi / IpcError / DDL / 输入输出例）" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 算法和分支 → 启动序列 sequenceDiagram" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 实施步骤 Step 1–7；## 验证与回归 V1–V8" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto-decisions.md", "locator": "# 决策记录 #1 桌面壳=Electron（用户拍板）；# 风险提示 9 项" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/requirements/desktop.md", "locator": "验收标准 1–3、边界与异常" },
+    { "ref": ".rdd/goal-trees/deliver-2026-12-26-hand-by-hand/report/architecture-conventions.md", "locator": "表行「#1 课程库及最近入口」" }
+  ],
+  "next_suggestion": "UX n4 可基于 AppShell navItems、路由表（routes.ts）与页面状态（loading / ready-empty / ready-recent / error）完成 desktop-ux.md，视觉布局决定权在 UX；QA n5 可按 V1–V7 独立推演用例；#2/#3/#4 后续设计复用 src/shared/schemas.ts、channels.ts、routes.ts 与迁移框架，只追加 migrations/vN，不改 v1。",
+  "extras": {
+    "verification": "变更地图机读自检（引擎同款正则）：文件行 48 / 计数行 48（新增 48、修改 0、删除 0）、不可解析行 0、重复路径 0；delivery-bridge add-design 返回 success 且 design/desktop-cto.md status=ready。验收 1→V1、验收 2→V2/V3、验收 3→V4，边界→V5、R26→V6、存储损坏→V7，均附可判定预期与对应 Step；设计阶段未执行测试，不宣称通过。",
+    "user_decision": "桌面壳框架：方案 A Electron（用户 2026-12-26 拍板；落选方案 B Tauri 2，理由见 decisions #1）",
+    "design_docs": [
+      ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md",
+      ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto-decisions.md"
+    ],
+    "shared_files_note": "与并行 UX n4 / QA n5 文件集零重叠；后续任务对 shared/schemas.ts、channels.ts、api.ts、routes.ts、App.tsx、electron-builder.yml 的扩展属预期串行修改，各任务自行在变更地图声明。",
+    "request": ""
+  }
+}

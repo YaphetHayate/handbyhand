@@ -1,0 +1,55 @@
+{
+  "feature": "desktop-unit",
+  "status": "active",
+  "cases": [
+    {
+      "id": "TC-UNIT-001",
+      "title": "桌面工作台单元测试（数据层/D12 判定/首页渲染）",
+      "priority": "P1",
+      "type": "positive",
+      "acceptance": "AC-1.1",
+      "sourceChange": "2026-12-26-hand-by-hand",
+      "precondition": "依赖已安装且应用已构建",
+      "steps": [
+        "在 Electron 自带 Node 运行时执行 vitest run（数据层、课程库仓储、D12 判定、首页渲染）"
+      ],
+      "expected": "4 个测试文件、27 条单测全部通过",
+      "targets": [
+        {
+          "file": "apps/desktop/src/main/database.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/library.ts"
+        },
+        {
+          "file": "apps/desktop/src/main/modules/recent.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/lib/course-primary-action.ts"
+        },
+        {
+          "file": "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+        }
+      ],
+      "cache": false,
+      "execution": {
+        "runner": "node",
+        "file": "tests/unit/run-unit.mjs",
+        "selector": "desktop-unit",
+        "isolated": false
+      },
+      "status": "active",
+      "codeRef": "tests/unit/run-unit.mjs::desktop-unit"
+    }
+  ],
+  "relatedCode": [
+    "apps/desktop/src/main/database.ts",
+    "apps/desktop/src/main/modules/library.ts",
+    "apps/desktop/src/main/modules/recent.ts",
+    "apps/desktop/src/renderer/src/lib/course-primary-action.ts",
+    "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+  ],
+  "testCode": [
+    "tests/unit/run-unit.mjs"
+  ]
+}

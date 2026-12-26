@@ -1,0 +1,45 @@
+{
+  "features": [
+    {
+      "feature": "desktop-workbench",
+      "relatedCode": [
+        "apps/desktop/src/renderer/src/pages/HomePage.tsx",
+        "apps/desktop/src/renderer/src/shell/AppShell.tsx",
+        "apps/desktop/src/renderer/src/routes.ts",
+        "apps/desktop/src/renderer/src/components/EmptyLibrary.tsx",
+        "apps/desktop/src/renderer/src/pages/LibraryPage.tsx",
+        "apps/desktop/src/renderer/src/lib/course-primary-action.ts",
+        "apps/desktop/src/renderer/src/pages/SettingsPage.tsx",
+        "apps/desktop/src/main/modules/library.ts",
+        "apps/desktop/src/main/modules/recent.ts",
+        "apps/desktop/src/renderer/src/pages/study/StudyPage.tsx",
+        "apps/desktop/src/renderer/src/pages/author/AuthorPage.tsx",
+        "apps/desktop/src/main/database.ts",
+        "apps/desktop/src/renderer/src/components/RecentLearningCard.tsx"
+      ],
+      "testCode": [
+        "tests/desktop/desktop.cases.mjs",
+        "tests/desktop/acceptance-s1.mjs"
+      ],
+      "lastUpdated": "2026-12-26",
+      "activeCount": 25,
+      "deprecatedCount": 0
+    },
+    {
+      "feature": "desktop-unit",
+      "relatedCode": [
+        "apps/desktop/src/main/database.ts",
+        "apps/desktop/src/main/modules/library.ts",
+        "apps/desktop/src/main/modules/recent.ts",
+        "apps/desktop/src/renderer/src/lib/course-primary-action.ts",
+        "apps/desktop/src/renderer/src/pages/HomePage.tsx"
+      ],
+      "testCode": [
+        "tests/unit/run-unit.mjs"
+      ],
+      "lastUpdated": "2026-12-26",
+      "activeCount": 1,
+      "deprecatedCount": 0
+    }
+  ]
+}

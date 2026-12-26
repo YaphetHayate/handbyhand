@@ -1,0 +1,19 @@
+{
+  "name": "handbyhand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "手把手教学 · Windows 本地学习与课程创作工作台",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @handbyhand/desktop dev",
+    "build": "pnpm --filter @handbyhand/desktop build",
+    "typecheck": "pnpm --filter @handbyhand/desktop typecheck",
+    "lint": "pnpm --filter @handbyhand/desktop lint",
+    "test": "pnpm --filter @handbyhand/desktop test",
+    "native:prepare": "node scripts/prepare-native.mjs",
+    "postinstall": "node scripts/prepare-native.mjs"
+  }
+}

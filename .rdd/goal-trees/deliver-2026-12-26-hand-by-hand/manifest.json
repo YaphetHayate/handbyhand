@@ -1,0 +1,24 @@
+{
+    "format_version":  1,
+    "run_id":  "deliver-2026-12-26-hand-by-hand",
+    "goal":  "手把手教学 V1.0｜Windows 桌面学习与课程创作 — deliver .rdd/changes/archive/2026-12-26-hand-by-hand",
+    "created_at":  "2026-12-26T10:23:33Z",
+    "created_by":  "planner",
+    "budget":  {
+                   "node_width":  28,
+                   "max_rounds":  12,
+                   "wake_total_max":  6,
+                   "max_nodes":  61,
+                   "wake_max":  3
+               },
+    "ref_roots":  [
+                      "."
+                  ],
+    "state":  "running",
+    "concluded":  null,
+    "notes":  "delivery-bridge run for .rdd/changes/archive/2026-12-26-hand-by-hand",
+    "domain":  null,
+    "gates":  null,
+    "coverage_tolerance_s":  0,
+    "shape":  "wake"
+}

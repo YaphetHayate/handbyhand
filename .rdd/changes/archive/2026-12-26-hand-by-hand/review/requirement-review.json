@@ -1,0 +1,77 @@
+{
+  "reviewed_at": "2026-12-26T18:30:00+08:00",
+  "reviewer": "auditor-delegated",
+  "archive": "2026-12-26-hand-by-hand",
+  "trigger": "planner-dispatch",
+  "production": {
+    "mode": "subagent",
+    "template": "rdd-engine/references/review-input-template.md"
+  },
+  "deployment_check": {
+    "preset_id": "rdd-auditor",
+    "present": true,
+    "note": "review produced by delegated auditor subagent"
+  },
+  "verdicts": [
+    {
+      "task_id": 1,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接 Windows 桌面入口、本地课程发现与继续学习（overview.md:15-16、31-32、42-46）；作为工作台入口独立可交付。验收标准均为可观察的页面到达、课程查找、重启后状态恢复（desktop.md:7-11）。无声明依赖，且未发现强前置依赖。"
+    },
+    {
+      "task_id": 2,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接用户自配 AI 服务且 AI 不可用时保留非 AI 能力（overview.md:33、40、71-72）；配置管理与导师/生成消费边界清楚（models.md:3-6）。验收包含验证成功/失败、重启保持和内容保留等可观察结果（models.md:7-11）。声明依赖 #1 与设置入口事实一致。"
+    },
+    {
+      "task_id": 3,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接课程导入、导出、预览、授权与完整性检查（overview.md:26-27、37、39）；与课程编辑及实践授权明确分界（packages.md:5）。验收覆盖跨机内容可用、凭证/进度不携带、授权取消和损坏引用提示（packages.md:7-11），可独立验证。声明依赖 #1 与课程入口/入库范围一致。"
+    },
+    {
+      "task_id": 4,
+      "verdict": "tree_adjudicated",
+      "reason": "与根目标一致并且粒度独立：承接课程阅读、任务位置、进度恢复和解锁体验（overview.md:17-18、30-32、64-69；study.md:3-6）。验收标准本身可测（study.md:7-11），但“接到通过结果后按课程规则更新目录及可进入项”明确消费 #6 的检查通过结果；当前仅声明依赖 #3（study.md:12），属于 dependency_mislabel。按全量依赖替换为 [3,6]。",
+      "depends_on_override": [3, 6]
+    },
+    {
+      "task_id": 5,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接平台环境/自建环境、授权边界、启动停止重置及成果保留（overview.md:20-21、37、65-66；practice.md:3-6）。验收覆盖两条路径、缺项重试、生命周期和拒绝授权后的不可操作状态（practice.md:7-11），可测且独立。声明依赖 #3 与课程环境要求/课程包语境一致，未发现必须反向依赖学习工作台。"
+    },
+    {
+      "task_id": 6,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接作者定义通关规则、检查目标、缺口反馈且不强制评分（overview.md:19、22-24、56、72；checks.md:3-6）。验收明确状态、通过/不通过、重查、阻塞与非阻塞反馈、不可支持类型及异常状态（checks.md:7-12），全部可观察。声明依赖 #4、#5 与检查输入和环境检查范围一致。"
+    },
+    {
+      "task_id": 7,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接结合任务与检查结果的分级 AI 帮助（overview.md:24、35、57、69；tutor.md:3-6）。验收明确上下文引用、提示等级、失败解释、不可用时保留输入和非 AI 能力（tutor.md:7-12），可测。声明依赖 #2、#6 与模型服务及检查结果边界一致。"
+    },
+    {
+      "task_id": 8,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接手动创作、规则配置、预览试学、完整性校验及导出能力（overview.md:25-27、34、58、72；author.md:3-6）。验收以可编辑字段、重启保存、试学不写正式进度、缺陷列表和导出内容为锚点（author.md:7-12），可测。声明依赖 #3、#4、#6 与导出、试学、检查能力分别对应。"
+    },
+    {
+      "task_id": 9,
+      "verdict": "pass",
+      "reason": "与根目标一致：承接按学习目标生成课程并允许作者继续修改（overview.md:25、59、67；generate.md:3-6）。验收明确大纲确认门槛、课程内容组成、失败恢复及完整性检查结果（generate.md:7-12），可测。声明依赖 #2、#8 与模型服务和创作工作台承接关系一致。"
+    },
+    {
+      "task_id": 10,
+      "verdict": "pass",
+      "reason": "与根目标一致：示范课程用于验证从第 0 节环境准备到可运行成果的完整闭环（overview.md:8、29、60、65-69；agent-course.md:3-7）。验收覆盖连续阶段、检查点、两类环境、失败修正和最终可运行 Agent 项目（agent-course.md:8-13），可测且是内容/验收实例，不与平台能力需求重复合并。声明依赖 #4、#5、#6 与学习、环境、检查支撑边界一致。"
+    }
+  ],
+  "gaps_summary": {
+    "coverage_hole": 0,
+    "orphan_requirement": 0,
+    "dependency_mislabel": 1,
+    "merge_candidate": 0,
+    "untestable_acceptance": 0
+  },
+  "ledger_appended": false,
+  "ledger_path": ".rdd/review-ledger.jsonl"
+}

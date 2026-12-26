@@ -1,0 +1,71 @@
+{
+    "format_version":  1,
+    "run_id":  "deliver-2026-12-26-hand-by-hand",
+    "sessions":  [
+                     {
+                         "source":  "planner",
+                         "updated_at":  "2026-12-26T10:23:33Z",
+                         "label":  null,
+                         "session_id":  "session-f0cf76a3-31c4-4969-a57a-f654df8c7980",
+                         "role":  "PLANNER",
+                         "created_at":  "2026-12-26T10:23:33Z",
+                         "node":  null,
+                         "title":  "hand-by-hand"
+                     },
+                     {
+                         "source":  "bridge-dispatch",
+                         "updated_at":  "2026-12-26T12:27:47Z",
+                         "label":  null,
+                         "session_id":  "session-362d6562-5a1d-483c-beac-eb3644c4e426",
+                         "role":  "UX",
+                         "created_at":  "2026-12-26T10:23:59Z",
+                         "node":  "n4",
+                         "title":  "[hand-by-hand] T1·UX·n4",
+                         "segment":  1
+                     },
+                     {
+                         "source":  "bridge-dispatch",
+                         "updated_at":  "2026-12-26T12:27:48Z",
+                         "label":  null,
+                         "session_id":  "session-6ddd5f0d-7239-4a64-82c4-c0031c6e2369",
+                         "role":  "CTO",
+                         "created_at":  "2026-12-26T10:24:00Z",
+                         "node":  "n3",
+                         "title":  "[hand-by-hand] T1·CTO·n3",
+                         "segment":  1
+                     },
+                     {
+                         "source":  "bridge-dispatch",
+                         "updated_at":  "2026-12-26T13:24:10Z",
+                         "label":  null,
+                         "session_id":  "session-8696f7fd-d9e5-46c0-9122-f64fc9daa97f",
+                         "role":  "QA",
+                         "created_at":  "2026-12-26T10:24:01Z",
+                         "node":  "n5",
+                         "title":  "[hand-by-hand] T1·QA·n5",
+                         "segment":  1
+                     },
+                     {
+                         "source":  "bridge-dispatch",
+                         "updated_at":  "2026-12-26T13:00:55Z",
+                         "label":  null,
+                         "session_id":  "session-9290e727-dc7f-4129-b576-41978efac8ed",
+                         "role":  "DEV",
+                         "created_at":  "2026-12-26T13:00:55Z",
+                         "node":  "n33",
+                         "title":  "[hand-by-hand] T1·DEV·n33",
+                         "segment":  1
+                     },
+                     {
+                         "source":  "bridge-dispatch",
+                         "updated_at":  "2026-12-26T13:34:57Z",
+                         "label":  null,
+                         "session_id":  "session-9a298dcc-92fe-43ef-ac75-2fe7d717f4ae",
+                         "role":  "QA",
+                         "created_at":  "2026-12-26T13:34:57Z",
+                         "node":  "n35",
+                         "title":  "[hand-by-hand] QA·n35",
+                         "segment":  1
+                     }
+                 ]
+}

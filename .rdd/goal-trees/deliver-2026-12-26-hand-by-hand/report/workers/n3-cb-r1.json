@@ -1,0 +1,39 @@
+{
+  "node_id": "n3",
+  "verdict": "done",
+  "confidence": 0.88,
+  "summary": "返工第 2 版完成，设计审查·S1 的 C1/X1 blocking 与 C2/C3/C4/X2/X3 advisory 全部落实。C1：bootstrapApp 永不抛出、返回 AppContext{db:null,bootstrapError}；registerIpcHandlers 两种模式都调用——app.* 永远真实，库依赖频道 rejectAll→STORAGE_ERROR；payload 经 app.bootstrap() 返回；IpcResult 值传递替代异常跨 IPC；V7 全链路可实施。X1/D12：维持 CTO 口径并补齐 D12 判定表、resolveCoursePrimaryAction 纯函数、useLearningRecordLookup（#4 接入点）、recent.record 调用纪律表、V9。Advisory：vitest/eslint 配置、app.quit、UNKNOWN_ERROR、dataDir=<userData>\\data、改引 UX §1、ImportDialog/OpenCourseTransition 壳、目标态衔接表。变更地图 48→56（机读自检 56/56），决策 12→18 条，回退记录 1 条，风险 13 项（无 P1）。",
+  "full_report": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md",
+  "citations": [
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 变更地图（56 文件行 + 计数行 + 共享文件归属对齐）" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 关键契约 3/4/5/6（AppInfo·BootstrapPayload / AppContext / DesktopApi 含 quit / IpcResult·toIpcError 归一表）—— C1、C3" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 算法和分支 → 启动序列（统一降级路径）sequenceDiagram + 「IPC 注册与降级模式」—— C1" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 关键契约 9「首页与课程库渲染判定（D12）」+ 关键契约 2 调用纪律表 —— X1" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 技术方案 → 「与 UX 目标态的衔接」表 —— X2、X3；## 现状与影响（改引 UX §1 入口表）—— C4" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md", "locator": "## 实施步骤 Step 1–7；## 验证与回归 V1–V10（新增 V9 D12 态、V10 降级契约）；## 返工修订记录；## 驳回记录 第 1 轮" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto-decisions.md", "locator": "# 决策记录 #12–#18（含 #13 降级策略、#14 IpcResult、#16 D12 执行）；# 回退记录 ④→③；# 风险提示 13 项" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/review/design-review-S1.md", "locator": "### design/desktop-cto.md C1–C4；## 跨设计专节 X1–X3" },
+    { "ref": ".rdd/changes/archive/2026-12-26-hand-by-hand/decisions.jsonl", "locator": "D12 recent-learning-rule（planner）；D10/D11 排版决策（user）" }
+  ],
+  "next_suggestion": "请 Planner 重新触发 [设计审查·S1] 复验（重点：C1 序列图错误分支与 Step 2/3/4 一致性；X1 按 D12 核对 UX 侧 §3.5/§4/§5 与 final.html 是否已同步修订——UX n4 若尚未按 D12 重做，需并行打回）。复验通过后 S1 设计审查可 submit，再挂 DEV 实现节点与 VERIFY 节点。PM 待裁：X3 主题 / 占用空间 / 学习记录是否纳入 #1（本设计已给纳入后的契约方向）；UX 待定：RecentAreaEmpty 空态或隐藏（二选一，零逻辑改动）。",
+  "extras": {
+    "verification": "变更地图机读自检（引擎同款正则）：文件行 56 / 计数行 56（新增 56、修改 0、删除 0）、不可解析行 0、重复路径 0；delivery-bridge add-design 返回 success 且 desktop-cto.md status=ready。审查项逐条闭环：C1→统一降级路径（三处口径统一为「永不抛出 + 全频道注册 + app.bootstrap 返 payload」，V7 全链路 / V10 降级契约 13 方法可判定）；X1→D12 判定表 + 纯函数 + 调用纪律 + V9；C2→vitest.config.ts/eslint.config.js 入图；C3①→app.quit ②→UNKNOWN_ERROR + 归一表 ③→dataDir=<userData>\\data；C4→改引 UX §1；X2→ImportDialog/OpenCourseTransition 壳 + 衔接表；X3→S1 明确两段、其余标目标态。设计阶段未执行测试，不宣称通过。",
+    "rework": {
+      "round": 1,
+      "trigger": "设计审查·S1 verdict=fail",
+      "blocking_resolved": ["C1 internal_consistency", "X1 cross_design（依据 D12 维持 CTO 口径）"],
+      "advisory_resolved": ["C2 change_map", "C3 completeness ①②③", "C4 internal_consistency", "X2 cross_design", "X3 cross_design"],
+      "previous_claim_id": "ee51c8def699432c865849887ab6c922",
+      "previous_ledger": "L2"
+    },
+    "design_docs": [
+      ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto.md",
+      ".rdd/changes/archive/2026-12-26-hand-by-hand/design/desktop-cto-decisions.md"
+    ],
+    "pending_for_others": {
+      "UX_n4": "按 D12 修订 desktop-ux.md §3.5/§4/§5 与 final.html（去掉「最近导入课程填充继续学习」），并在空态 / 隐藏中择一填 RecentAreaEmpty 文案；按 D11 核对导航项文案「首页 / 课程库 / 设置」与 h1「本地工作台」",
+      "PM": "X3：设置页「主题」「占用空间」「学习记录」是否纳入 #1（纳入则按衔接表契约方向补设计）；ux-plan 测试 recent 的 S1 口径需与 D12 对齐（QA 侧知悉）"
+    },
+    "request": ""
+  }
+}

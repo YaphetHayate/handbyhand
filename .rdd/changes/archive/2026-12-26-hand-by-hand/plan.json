@@ -1,0 +1,12 @@
+{
+  "planned_at":"2026-12-26T10:05:37Z","planner":"planner",
+  "stages":[
+    {"id":"S1","goal":"首次启动与本地课程入口","milestone":"无账号和 AI 也可用的 Windows 工作台","task_ids":[1],"batches":[[1]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景1：无登录启动","场景5：重启后本地记录保留"],"slice":"新安装打开空库与设置；用已有本地课程记录重启，核对课程与最近学习入口。"}},
+    {"id":"S2","goal":"接入个人服务并安全交换课程","milestone":"配置可验证，课程包可跨机导入","task_ids":[2,3],"batches":[[2,3]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景3：配置个人模型","场景4：跨机导入不带个人数据"],"slice":"切换有效与无效配置；用完整样课在两台 Windows 电脑交换，核对目录、素材和权限提示，损坏包不入库。"}},
+    {"id":"S3","goal":"阅读课程并准备可选的实践环境","milestone":"学习进度可恢复，两类环境均能就绪","task_ids":[4,5],"batches":[[4,5]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景1、2：选择环境，补齐缺项","场景5：退出接续"],"slice":"导入样课进入任务，测试平台启停与自建缺项修正；重启回到该任务；无环境课直接阅读。"}},
+    {"id":"S4","goal":"按作者条件检查成果并推进","milestone":"同一成果在两条路径上一致通关","task_ids":[6],"batches":[[6]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景2：环境不影响判定","场景5：失败、修正、解锁"],"slice":"对同一任务在两种环境分别提交缺项与达标成果，核对必要条件和建议，复查后重启验证进度。"}},
+    {"id":"S5","goal":"可独立学习、求助和创作","milestone":"Agent 主线可完成，手编课程可试学和分享","task_ids":[7,8,10],"batches":[[7,8,10]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景1、2：双环境完成示范课","场景4：手编、试学与跨机学习","场景5：导师指导和断开服务后继续"],"slice":"示范课故意漏做一步，分级求助并改正，完成后运行项目；手编另一门课试学导出，另一台机器独立学习。"}},
+    {"id":"S6","goal":"生成可学习和分享的课程并整体验收","milestone":"五条用户路径均有实测证据","task_ids":[9],"batches":[[9]],"acceptance_point":{"criteria_ref":"requirements/overview.md#整体验收判据","criteria_items":["场景3：修改大纲、生成、编辑、学习及中断恢复","回归场景1、2、4、5：示范课、环境一致、跨机分享、失败恢复"],"slice":"从学习目标生成课程，中断保留草稿，完成后编辑试学并跨机导入；整批联调后由 QA 对总览五条场景逐项复验。"}}
+  ],
+  "risks":[{"risk":"外部课程越权或携带个人信息","level":"P1","note":"用取消授权、跨机导入及损坏包验证；不得把导入当授权。"},{"risk":"环境与模型服务不可用","level":"P1","note":"预备两台 Windows 验收环境及获授权的可用模型；缺失实测条件必须报告，不以模拟替代整体验收。"},{"risk":"后续入口和共享状态被并行改写","level":"P1","note":"以工作台为母版；设计审查复核变更范围与开发顺序，未解决争议不进入开发。"}]
+}

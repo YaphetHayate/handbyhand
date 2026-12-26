@@ -1,0 +1,16 @@
+{
+  "view": "home/default",
+  "task": 1,
+  "branch": "home-fix",
+  "draft": "direction-fix",
+  "selected": "E2 · 简洁清爽（GLM-5.4）+ UX 对齐 CTO 的文案与数据路径修正",
+  "preview": "design/mockups/tasks/1/direction-fix.html",
+  "model": {
+    "provider": "glm",
+    "model": "glm-5.4",
+    "source": "derived",
+    "derived_from": [
+      "glm/glm-5.4"
+    ]
+  }
+}

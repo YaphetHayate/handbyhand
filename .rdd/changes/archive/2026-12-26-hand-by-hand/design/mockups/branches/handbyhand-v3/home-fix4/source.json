@@ -1,0 +1,16 @@
+{
+    "view":  "home/default",
+    "task":  1,
+    "branch":  "home-fix4",
+    "draft":  "direction-rework2",
+    "selected":  "D12：最近学习仅由 #4 真实记录驱动，无记录时隐藏；沿用 E2 视觉",
+    "preview":  "design/mockups/tasks/1/direction-rework2.html",
+    "model":  {
+                  "provider":  "glm",
+                  "model":  "glm-5.4",
+                  "source":  "derived",
+                  "derived_from":  [
+                                       "glm/glm-5.4"
+                                   ]
+              }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.1.0",
+  "sourceRoot": "D:\\YaphetHayate\\projects\\codeRDD",
+  "sourceCommit": "d94ee61f7a88aa5aeb295ec82d8fb92f08bb25f3",
+  "installedAt": "2026-12-26T09:17:30.107Z",
+  "updatedAt": "2026-12-26T12:50:02.920Z",
+  "tools": [
+    "opencode",
+    "claude",
+    "zcode"
+  ],
+  "roles": [
+    "engine",
+    "pm",
+    "cto",
+    "ux",
+    "dev",
+    "qa",
+    "eval",
+    "pse",
+    "auditor"
+  ],
+  "links": [
+    ".agents\\skills\\rdd-engine",
+    ".agents\\skills\\rdd-pm",
+    ".agents\\skills\\rdd-cto",
+    ".agents\\skills\\rdd-ux",
+    ".agents\\skills\\rdd-dev",
+    ".agents\\skills\\rdd-qa",
+    ".agents\\skills\\rdd-eval",
+    ".agents\\skills\\rdd-pse",
+    ".agents\\skills\\rdd-auditor",
+    ".claude\\skills\\rdd-engine",
+    ".claude\\skills\\rdd-pm",
+    ".claude\\skills\\rdd-cto",
+    ".claude\\skills\\rdd-ux",
+    ".claude\\skills\\rdd-dev",
+    ".claude\\skills\\rdd-qa",
+    ".claude\\skills\\rdd-eval",
+    ".claude\\skills\\rdd-pse",
+    ".claude\\skills\\rdd-auditor"
+  ],
+  "files": [
+    ".opencode\\agent\\rdd-explore.md",
+    ".claude\\agents\\rdd-explore.md",
+    ".zcode\\agents\\rdd-explore.md"
+  ],
+  "merged": [
+    "opencode.json",
+    ".opencode\\package.json"
+  ]
+}

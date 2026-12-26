@@ -1,0 +1,13 @@
+{
+  "view": "home/default",
+  "task": 1,
+  "branch": "home",
+  "draft": "direction-e2",
+  "selected": "E2 · 简洁清爽（GLM-5.4）",
+  "preview": "design/mockups/tasks/1/direction-e2.html",
+  "model": {
+    "provider": "glm",
+    "model": "glm-5.4",
+    "source": "dispatch"
+  }
+}
