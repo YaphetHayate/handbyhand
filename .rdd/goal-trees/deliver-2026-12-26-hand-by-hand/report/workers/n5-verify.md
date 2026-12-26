@@ -99,9 +99,10 @@ D12（planner 生效结论）+ `requirements/desktop.md`「影响范围：课程
 
 ## 6. 提交门禁
 
-- 项目根无 `.git`（`git rev-parse` 失败）；DEV 同样记录未初始化仓库。QA 依角色边界（不创建/切换分支、不 push）**未执行提交**，本轮无 commit 可比对。
-- 影响：无法以 commit 形式固化"功能+质量双通过"状态；建议规划者安排仓库初始化（或声明本批次以工作区交付为准），再由 DEV/QA 补提交。
-- 未提交不属于 §5 硬性违规，也不影响本轮验收结论。
+- 验证时项目根无 `.git`，本轮验收按工作区交付完成；随后用户明确授权「建仓库并提交」，QA 已执行：
+  `git init -b main` → 增量 `.gitignore`（忽略 `node_modules/`、`out/`、`.rdd/skills/`、`.rdd/backups/`、`.rdd/visual-base/`、`.rdd/visual-workspaces/`、`.rdd/goal-trees/*/state/`、agent skill 目录等安装/运行期产物）→ `git add -A` → 首提交 **`d2b003d`**（`main` 分支，229 个文件，41,918 行新增）。
+- 安全核对：提交前扫描无二进制文件、无密钥形态字符串；`node_modules`、构建产物、技能安装目录均未入库；提交后 `git status` 干净。
+- 该提交为交付快照（未 push、未建其他分支）；`electron-builder` 打包与安装包验收仍留待发布任务。
 
 ## 7. 待验证 / 依赖其他任务（不计本轮失败）
 
