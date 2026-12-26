@@ -102,7 +102,8 @@ D12（planner 生效结论）+ `requirements/desktop.md`「影响范围：课程
 - 验证时项目根无 `.git`，本轮验收按工作区交付完成；随后用户明确授权「建仓库并提交」，QA 已执行：
   `git init -b main` → 增量 `.gitignore`（忽略 `node_modules/`、`out/`、`.rdd/skills/`、`.rdd/backups/`、`.rdd/visual-base/`、`.rdd/visual-workspaces/`、`.rdd/goal-trees/*/state/`、agent skill 目录等安装/运行期产物）→ `git add -A` → 首提交 **`d2b003d`**（`main` 分支，229 个文件，41,918 行新增）。
 - 安全核对：提交前扫描无二进制文件、无密钥形态字符串；`node_modules`、构建产物、技能安装目录均未入库；提交后 `git status` 干净。
-- 该提交为交付快照（未 push、未建其他分支）；`electron-builder` 打包与安装包验收仍留待发布任务。
+- 推送：用户确认以**公开**仓库发布，远端 `origin` = <https://github.com/YaphetHayate/handbyhand>（`main`，topics：electron / react / sqlite / typescript / local-first / desktop-app）。未建其他分支。
+- `electron-builder` 打包与安装包验收仍留待发布任务。
 
 ## 7. 待验证 / 依赖其他任务（不计本轮失败）
 
